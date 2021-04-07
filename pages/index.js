@@ -1,7 +1,11 @@
 import Head from "next/head";
 import styles from "../styles/Home.module.css";
+import Link from "next/link";
+import { getAll } from "../scriptures";
 
 export default function Home() {
+  const allScripture = getAll();
+
   return (
     <div className={styles.container}>
       <Head>
@@ -17,22 +21,14 @@ export default function Home() {
         </p>
 
         <div className={styles.grid}>
-          <a href="https://nextjs.org/docs" className={styles.card}>
-            <h3>Tuần 9 ngày &rarr;</h3>
-            <p>Đức Mẹ Hằng Cứu Giúp</p>
-          </a>
-          <a href="https://nextjs.org/docs" className={styles.card}>
-            <h3>Tuần 9 ngày &rarr;</h3>
-            <p>Đức Mẹ Hằng Cứu Giúp</p>
-          </a>
-          <a href="https://nextjs.org/docs" className={styles.card}>
-            <h3>Tuần 9 ngày &rarr;</h3>
-            <p>Đức Mẹ Hằng Cứu Giúp</p>
-          </a>
-          <a href="https://nextjs.org/docs" className={styles.card}>
-            <h3>Tuần 9 ngày &rarr;</h3>
-            <p>Đức Mẹ Hằng Cứu Giúp</p>
-          </a>
+          {allScripture.map((item) => (
+            <Link href={`/scriptures/${item.slug}`}>
+              <a className={styles.card}>
+                <h3>{item.name} &rarr;</h3>
+                <p>{item.topic}</p>
+              </a>
+            </Link>
+          ))}
         </div>
       </main>
 
