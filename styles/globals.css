@@ -21,6 +21,7 @@ a {
 }
 
 .shape {
+  z-index: -10;
   position: absolute;
   width: 150px;
   top: 0.5rem;
