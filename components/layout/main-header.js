@@ -3,7 +3,7 @@ import Link from "next/link";
 function MainHeader(props) {
   return (
     <header>
-      <div>
+      <div class="nav">
         <Link href="/">Main</Link>
       </div>
       <nav>

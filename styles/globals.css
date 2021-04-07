@@ -1,16 +1,32 @@
 html,
 body {
-  padding: 0;
+  padding: 1.5rem;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
-    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  background: #edc0bf;
+  background: linear-gradient(90deg, #edc0bf 0%, #c4caef 99%);
+  font-family: "Inter", sans-serif;
 }
 
 a {
-  color: inherit;
+  color: #4d4ae8;
   text-decoration: none;
+}
+p,
+a {
+  font-size: 1rem;
 }
 
 * {
   box-sizing: border-box;
+}
+
+.shape {
+  position: absolute;
+  width: 150px;
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+.nav {
+  padding-left: 14rem;
 }
