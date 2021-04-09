@@ -1,7 +1,5 @@
-import Link from "next/link";
 import { useRouter } from "next/router";
 import { getSlug } from "../../scriptures";
-import glass from "../../styles/scripture.module.css";
 import Card from "../../components/card";
 
 function getScripture() {
@@ -20,9 +18,9 @@ function getScripture() {
   }
 
   return (
-    <div>
+    <div className="mx-8 pb-9">
       <img
-        class="shape"
+        className="absolute top-2 left-2 w-28"
         src="https://s3.us-east-2.amazonaws.com/ui.glass/shape.svg"
         alt=""
       ></img>

@@ -1,9 +1,9 @@
 html,
 body {
-  padding: 0.3rem;
+  /* padding: 0.3rem; */
   margin: 0;
-  background: #edc0bf;
-  background: linear-gradient(90deg, #edc0bf 0%, #c4caef 99%);
+  /* background: #edc0bf; */
+  /* background: linear-gradient(90deg, #edc0bf 0%, #c4caef 99%); */
   font-family: "Inter", sans-serif;
 }
 
@@ -16,18 +16,9 @@ a {
   font-size: 1rem;
 }
 
+p {
+  padding: 5px 0px;
+}
 * {
   box-sizing: border-box;
-}
-
-.shape {
-  z-index: -1;
-  position: absolute;
-  width: 150px;
-  top: 0.5rem;
-  left: 0.5rem;
-}
-
-.nav {
-  padding-left: 14rem;
 }
