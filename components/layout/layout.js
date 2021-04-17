@@ -1,9 +1,11 @@
 import MainHeader from "./main-header";
+import Navbar from "../navbar";
 
 function Layout(props) {
   return (
-    <div className="bg-gradient-to-r from-yellow-500 via-yellow-500 to-red-400">
-      <MainHeader />
+    <div>
+      <Navbar />
+      {/* <MainHeader /> */}
       <main>{props.children}</main>
     </div>
   );

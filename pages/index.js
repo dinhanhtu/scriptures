@@ -7,7 +7,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col py-2 min-h-screen items-center justify-center ">
-      <Head>
+      {/* <Head>
         <title>Kinh sáng tối</title>
         <link rel="icon" href="/favicon.ico" />
         <link rel="preconnect" href="https://fonts.gstatic.com" />
@@ -15,7 +15,7 @@ export default function Home() {
           href={`https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap`}
           rel="stylesheet"
         />
-      </Head>
+      </Head> */}
 
       <main className="px-20 flex flex-1 flex-col items-center justify-center">
         <h1 className="text-blue-500 text-center text-6xl">Bộ kinh sáng tối</h1>

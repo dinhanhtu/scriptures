@@ -19,11 +19,11 @@ function getScripture() {
 
   return (
     <div className="mx-4 pb-5">
-      <img
+      {/* <img
         className="absolute top-2 left-2 w-28"
         src="https://s3.us-east-2.amazonaws.com/ui.glass/shape.svg"
         alt=""
-      ></img>
+      ></img> */}
       <Card
         title={`${scripture.name} - ${scripture.topic}`}
         link={`/scriptures/${scripture.next}`}

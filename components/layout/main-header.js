@@ -2,7 +2,7 @@ import Link from "next/link";
 
 function MainHeader(props) {
   return (
-    <header className="flex flex-row-reverse p-3">
+    <header className="flex flex-row-reverse p-3 ">
       <nav>
         <ul>
           <li>
