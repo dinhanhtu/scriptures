@@ -1,5 +1,5 @@
-import MainHeader from "./main-header";
 import Navbar from "../navbar";
+import Footer from "../footer";
 
 function Layout(props) {
   return (
@@ -7,6 +7,7 @@ function Layout(props) {
       <Navbar />
       {/* <MainHeader /> */}
       <main>{props.children}</main>
+      <Footer />
     </div>
   );
 }
