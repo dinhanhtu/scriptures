@@ -18,7 +18,7 @@ export default function Home() {
       </Head> */}
 
       <main className="px-20 flex flex-1 flex-col items-center justify-center">
-        <h1 className="text-blue-500 text-center text-6xl">Bộ kinh sáng tối</h1>
+        <h1 className="text-blue-500 text-center text-6xl">Tuần 9 ngày</h1>
 
         <p className="text-center text-2xl">
           Biên soạn{" "}
