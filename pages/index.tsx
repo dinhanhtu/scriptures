@@ -13,12 +13,7 @@ export default function Home() {
         <meta name="description" content="Kinh Tuần 9 ngày Mẹ Hằng Cứu Giúp" />
       </Head>
 
-      <div className="relative overflow-hidden bg-slate-50 pt-16 pb-32">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full pointer-events-none opacity-20">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-brand-blue/20 blur-[100px] rounded-full" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-400/20 blur-[100px] rounded-full" />
-        </div>
-
+      <div className="pt-16 pb-32">
         <main className="relative max-w-5xl mx-auto px-4">
           <div className="text-center mb-16 space-y-4">
             <h1 className="text-5xl md:text-7xl font-extrabold text-slate-900 tracking-tight leading-tight">
@@ -37,7 +32,7 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {allScripture.map((item, index) => (
                 <Link key={item.slug} href={`/scriptures/${item.slug}`} className="group">
-                  <div className="h-full p-6 rounded-2xl bg-white border border-slate-200 shadow-sm transition-all duration-300 group-hover:shadow-md group-hover:border-blue-200 group-hover:-translate-y-1">
+                  <div className="card h-full group-hover:border-brand-blue/30 group-hover:bg-white transition-all">
                     <div className="w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center text-brand-blue font-bold text-xl mb-6 group-hover:bg-blue-50 transition-colors">
                       {index + 1}
                     </div>
