@@ -2,6 +2,7 @@ const scriptures = [
   {
     slug: "tuan-9-ngay-1",
     next: "tuan-9-ngay-2",
+    readYesterday: true, // Mark the first one as read yesterday for demonstration
     name: "Tuần 9 ngày",
     topic: "Ngày thứ nhất",
     content: `<p>
@@ -30,6 +31,7 @@ const scriptures = [
   {
     slug: "tuan-9-ngay-2",
     next: "tuan-9-ngay-3",
+    readYesterday: false,
     name: "Tuần 9 ngày",
     topic: "Ngày thứ hai",
     content: `<p>Lạy Mẹ Hằng Cứu Giúp, / Đức Chúa Giêsu đang run sợ mà Mẹ ẵm trên tay, / chẳng những Mẹ nhận Người là Con Thiên Chúa và là Con Mẹ mà thôi, / mà lại kể như cả loài người đang nép mình vào lòng Mẹ vậy. / Vì thánh ý Chúa định / và bởi lòng lành Mẹ vui nhận / nên loài người đã trở nên con cái thật của Mẹ. / Mẹ quên sao được những lời mà Đức Chúa Giêsu / lúc gần tắt hơi trên thánh giá / đã trối loài người chúng con cho Mẹ?</p>
@@ -40,6 +42,7 @@ const scriptures = [
   {
     slug: "tuan-9-ngay-3",
     next: "tuan-9-ngay-4",
+    readYesterday: false,
     name: "Tuần 9 ngày",
     topic: "Ngày thứ ba",
     content: `<p>Lạy Mẹ Hằng Cứu Giúp, / con rất ước ao ngắm bức chân dung tốt lành của Mẹ. / Mỗi lần con nhìn bức chân dung ấy, / thì như được nghe những lời cao rao phẩm chức cực trọng Mẹ. / Con thấy ghi chép tước hiệu rất hiển vinh của Mẹ là Mẹ Đức Chúa Trời, / lại thấy Tổng lãnh Thiên thần Micaen làm cho con biết rằng: / Mẹ là đấng quản đốc các đạo binh thiên quốc. / Tay Mẹ đang nắm tay Vua Cả trên hết các vua. / Mọi sự này nhắc con biết rằng: / Mẹ là Bà có phúc lạ hơn mọi người nữ, / là Đấng tô điểm vũ trụ, / là Đấng Chúa đã đặt làm Mẹ Ngôi Hai ra đời. / Thật Mẹ là Đấng rất trinh khiết, / rất thánh thiện, / rất diệu huyền. / Mẹ là vực sâu thẳm chứa đầy sự trọn lành rất tốt đẹp. / Mẹ là Nữ Vương trời đất.</p>
@@ -49,6 +52,7 @@ const scriptures = [
   {
     slug: "tuan-9-ngay-4",
     next: "tuan-9-ngay-5",
+    readYesterday: false,
     name: "Tuần 9 ngày",
     topic: "Ngày thứ tư",
     content: `<p>Lạy Mẹ Hằng Cứu Giúp, / bức chân dung dịu dàng Mẹ / làm cho lòng chúng con đau phiền được vui mừng yên ủi. / Mẹ khác nào cây thánh đã trổ một hoa vẹn tuyền / thơm đủ mọi nhân đức. / Ấy là Chúa Giêsu Con Mẹ, / chính tay Mẹ trao Người cho chúng con / thì lòng chúng con càng được mến Người cách êm ái hơn nữa. / Ngôi sao sáng trên trán Mẹ chỉ rằng: / Mẹ chính là “Sao Mai” đã báo cho chúng con biết ngày được rỗi, / ngày hưởng hạnh phúc vô cùng. / Mẹ quả là ngôi “Sao Biển” / chiếu sáng tin cậy dẫn lối trong những lúc phong ba mù mịt.</p>
@@ -59,6 +63,7 @@ const scriptures = [
   {
     slug: "tuan-9-ngay-5",
     next: "tuan-9-ngay-6",
+    readYesterday: false,
     name: "Tuần 9 ngày",
     topic: "Ngày thứ năm",
     content: `<p>Lạy Mẹ Hằng Cứu Giúp, / khi con suy ngắm bức chân dung Mẹ / thì lại được thêm sức cậy trông lòng nhân từ Mẹ. / Vì con thấy rõ rằng: / Mẹ là Mẹ sầu bi thống thiết, / kìa Chúa Giêsu mà Mẹ đang ẵm trên tay / là Đấng phải chịu đóng đinh trong lòng / trước khi phải chịu đóng đinh vào thánh giá. / Người nhìn thấy trước những cực hình sẽ phải chịu thì ra như run sợ, / mà Mẹ cũng một lòng kinh hãi.</p>
@@ -69,6 +74,7 @@ const scriptures = [
   {
     slug: "tuan-9-ngay-6",
     next: "tuan-9-ngay-7",
+    readYesterday: false,
     name: "Tuần 9 ngày",
     topic: "Ngày thứ sáu",
     content: `<p>Lạy Mẹ Hằng Cứu Giúp, / bức chân dung rất cảm động Mẹ dạy cho con biết: / Mẹ đã chịu đau khổ rất nhiều, / bởi vì Mẹ nhân từ và là Mẹ chúng con, / nên sự đau khổ kia / đã làm cho Mẹ càng thêm động lòng thương xót nỗi thảm sầu của chúng con. / Lòng thương yêu ấy, / con thấy ở nơi mắt rất lân ái của Mẹ, / vì Mẹ chẳng nhìn Con Cực Thánh Mẹ / mà lại đăm đăm chú ý đến con cái khốn cực của Mẹ ở chốn khách đày này. / Ôi! / Một linh hồn phải gian truân mà gặp kẻ thân ái gánh lấy phần đau khổ, / thì được sung sướng là dường nào. / Nay tấm lòng nhân ái ấy / lại là tấm lòng của một người Mẹ như Mẹ, / là Đấng rất nhân từ thương xót, / đó là một sự an ủi vô ngần cho chúng con vậy.</p>
@@ -78,6 +84,7 @@ const scriptures = [
   {
     slug: "tuan-9-ngay-7",
     next: "tuan-9-ngay-8",
+    readYesterday: false,
     name: "Tuần 9 ngày",
     topic: "Ngày thứ bảy",
     content: `<p>Lạy Mẹ Hằng Cứu Giúp, / con chạy đến cùng Mẹ, / kêu van xin Mẹ, / vì chính Mẹ sẽ nhận lời con.</p>
@@ -88,6 +95,7 @@ const scriptures = [
   {
     slug: "tuan-9-ngay-8",
     next: "tuan-9-ngay-9",
+    readYesterday: false,
     name: "Tuần 9 ngày",
     topic: "Ngày thứ tám",
     content: `<p>Lạy Mẹ Hằng Cứu Giúp, / khi con suy đến nết hư và sự túng cực con / và lại nghĩ đến lòng rất nhân lành cùng quyền phép cao cả Mẹ / thì thấy linh hồn con run sợ: / tội lỗi như con mà dám kêu xin cùng Mẹ thi ân giáng phúc, / thật là một sự quá táo bạo. / Song nhìn bức chân dung dịu hiền của Mẹ, / thì con như nghe Mẹ phán bảo rằng: / hỡi con, / hãy trông cậy. / Mẹ chẳng phải là Mẹ lân ái sao? / Mẹ chẳng tìm công mà thưởng, / Mẹ chỉ tìm sự gian nan mà cứu giúp. / Tước hiệu “Mẹ Hằng Cứu Giúp” chẳng phải là tỏ ra rằng: / Mẹ là Đấng đỡ đần chúng con trong mọi nỗi khốn khó sao?</p>
@@ -97,6 +105,7 @@ const scriptures = [
   {
     slug: "tuan-9-ngay-9",
     next: "tuan-9-ngay-1",
+    readYesterday: false,
     name: "Tuần 9 ngày",
     topic: "Ngày thứ chín",
     content: `<p>Lạy Mẹ Hằng Cứu Giúp, / nay là ngày cuối Tuần chín ngày, / hằng ngày trong tuần này, / con đã đến kêu van dưới chân Mẹ.</p>
@@ -107,11 +116,26 @@ const scriptures = [
 ];
 
 export function getSlug(slug) {
-  const result = scriptures.filter((item) => item.slug == slug);
+  const result = scriptures.filter((item) => item.slug === slug);
 
-  if (result) {
+  if (result.length > 0) {
     return result[0];
   }
+  return undefined;
+}
+
+export function markAsReadYesterday(slug) {
+  scriptures.forEach((item) => {
+    if (item.slug === slug) {
+      item.readYesterday = true;
+    } else {
+      item.readYesterday = false;
+    }
+  });
+}
+
+export function getScriptureReadYesterday() {
+  return scriptures.find((item) => item.readYesterday === true);
 }
 
 export function getAll() {
