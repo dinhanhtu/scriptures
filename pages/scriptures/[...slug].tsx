@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import Card from "../../components/card";
+import PrayerAnimation from "../../components/prayer-animation";
 import TtsButton from "../../components/tts-button";
 import { stripHtmlForSpeech } from "../../lib/speech";
 
@@ -18,7 +19,7 @@ function ScripturePage() {
   if (scripture === undefined) {
     return (
       <div className="flex justify-center items-center h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-blue"></div>
+        <PrayerAnimation size={112} />
       </div>
     );
   }
@@ -26,6 +27,7 @@ function ScripturePage() {
   if (scripture === null) {
     return (
       <div className="max-w-5xl mx-auto px-4 py-20 text-center">
+        <PrayerAnimation size={112} loop={false} className="mx-auto mb-4" />
         <h1 className="text-2xl font-bold text-slate-900 mb-4">Không tìm thấy nội dung!</h1>
         <button 
           onClick={() => router.push("/")}

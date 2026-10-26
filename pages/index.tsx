@@ -2,6 +2,7 @@ import Head from "next/head";
 import Link from "next/link";
 import { useQuery } from "convex/react";
 import { api } from "../convex/_generated/api";
+import PrayerAnimation from "../components/prayer-animation";
 
 export default function Home() {
   const allScripture = useQuery(api.scriptures.getAll);
@@ -16,6 +17,7 @@ export default function Home() {
       <div className="pt-16 pb-32">
         <main className="relative max-w-5xl mx-auto px-4">
           <div className="text-center mb-16 space-y-4">
+            <PrayerAnimation size={144} className="mx-auto" />
             <h1 className="text-5xl md:text-7xl font-extrabold text-slate-900 tracking-tight leading-tight">
               Kinh <span className="text-brand-blue">Tuần 9 ngày</span>
             </h1>
@@ -26,7 +28,7 @@ export default function Home() {
 
           {allScripture === undefined ? (
             <div className="flex justify-center items-center h-64">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-blue"></div>
+              <PrayerAnimation size={112} />
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
