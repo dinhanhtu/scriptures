@@ -113,6 +113,70 @@ const scriptures = [
     <p>Lạy Mẹ, / con hết lòng trông cậy Mẹ. / Con lại tận tình cảm tạ Mẹ / vì những ơn Mẹ đã ban, / vì những ơn con đang cầu xin với lòng thương yêu vô cùng của Mẹ. / Con sẽ cầu khấn Mẹ cho đến hơi thở sau hết, / đợi ngày lên Thiên Đàng / để kính mến ngợi khen và cảm tạ Mẹ đời đời vô cùng. Amen.</p>
     <p class="art-postheader"><em>Lạy Cha… Kính mừng… Sáng Danh…</em></p>`,
   },
+  {
+    slug: "kinh-man-coi-su-vui",
+    next: "kinh-man-coi-su-sang",
+    readYesterday: false,
+    name: "Kinh Mân Côi",
+    topic: "Năm Sự Vui",
+    content: `<p>Năm Sự Vui giúp ta chiêm ngắm những biến cố đầu đời của Đức Chúa Giêsu, từ khi Truyền Tin cho đến lúc tìm được Người trong Đền Thánh. / Thường được ngắm vào ngày thứ Hai và thứ Bảy.</p>
+<p><em>Dấu Thánh Giá – Kinh Tin Kính – Kinh Lạy Cha – 3 Kinh Kính Mừng – Kinh Sáng Danh.</em></p>
+<p><strong>Thứ nhất</strong> thì ngắm: Thiên Thần truyền tin cho Đức Bà chịu thai. Ta hãy xin cho được ở khiêm nhường.</p>
+<p><strong>Thứ hai</strong> thì ngắm: Đức Bà đi viếng bà Thánh Isave. Ta hãy xin cho được lòng yêu người.</p>
+<p><strong>Thứ ba</strong> thì ngắm: Đức Bà sinh Đức Chúa Giêsu nơi hang đá. Ta hãy xin cho được lòng khó khăn.</p>
+<p><strong>Thứ tư</strong> thì ngắm: Đức Bà dâng Đức Chúa Giêsu trong đền thánh. Ta hãy xin cho được vâng lời chịu lụy.</p>
+<p><strong>Thứ năm</strong> thì ngắm: Đức Bà tìm được Đức Chúa Giêsu trong đền thánh. Ta hãy xin cho được giữ nghĩa cùng Chúa luôn.</p>
+<p class="art-postheader"><em>Sau mỗi Sự: Kinh Lạy Cha – 10 Kinh Kính Mừng – Kinh Sáng Danh – Lạy Chúa Giêsu, xin tha tội chúng con, xin cứu chúng con khỏi sa hỏa ngục, xin đem các linh hồn lên thiên đàng, nhất là những linh hồn cần đến lòng Chúa thương xót hơn.</em></p>
+<p>Lạy Nữ Vương, Mẹ nhân lành, làm cho chúng con được sống, được vui, được cậy, thân lạy Mẹ! / Chúng con, con cháu Evà, ở chốn khách đày kêu đến cùng Bà, / chúng con ở nơi khóc lóc than thở kêu khẩn Bà thương. / Hỡi ôi! Bà là Chủ bầu chúng con, xin ghé mắt thương xem chúng con. / Đến sau khỏi đày, xin cho chúng con được thấy Đức Chúa Giêsu, Con lòng Bà gồm phúc lạ. / Ôi khoan thay, nhân thay, dịu thay, Thánh Maria trọn đời đồng trinh. Amen.</p>`,
+  },
+  {
+    slug: "kinh-man-coi-su-sang",
+    next: "kinh-man-coi-su-thuong",
+    readYesterday: false,
+    name: "Kinh Mân Côi",
+    topic: "Năm Sự Sáng",
+    content: `<p>Năm Sự Sáng chiêm ngắm cuộc đời rao giảng công khai của Đức Chúa Giêsu, từ khi chịu phép rửa cho đến khi lập Bí tích Thánh Thể. / Thường được ngắm vào ngày thứ Năm.</p>
+<p><em>Dấu Thánh Giá – Kinh Tin Kính – Kinh Lạy Cha – 3 Kinh Kính Mừng – Kinh Sáng Danh.</em></p>
+<p><strong>Thứ nhất</strong> thì ngắm: Đức Chúa Giêsu chịu phép rửa tại sông Giođan. Ta hãy xin cho được sống xứng đáng là con Thiên Chúa.</p>
+<p><strong>Thứ hai</strong> thì ngắm: Đức Chúa Giêsu làm phép lạ tại tiệc cưới Cana. Ta hãy xin cho được noi gương Đức Mẹ mà vững tin vào Chúa.</p>
+<p><strong>Thứ ba</strong> thì ngắm: Đức Chúa Giêsu rao giảng Nước Trời và kêu gọi sám hối. Ta hãy xin cho được tin vào lòng Chúa thương xót và siêng năng lãnh nhận Bí tích Giao Hòa.</p>
+<p><strong>Thứ tư</strong> thì ngắm: Đức Chúa Giêsu biến hình trên núi. Ta hãy xin cho được biến đổi nhờ Chúa Thánh Thần.</p>
+<p><strong>Thứ năm</strong> thì ngắm: Đức Chúa Giêsu lập Bí tích Thánh Thể. Ta hãy xin cho được sốt sắng tham dự thánh lễ và siêng năng rước Mình Máu Thánh Ngài.</p>
+<p class="art-postheader"><em>Sau mỗi Sự: Kinh Lạy Cha – 10 Kinh Kính Mừng – Kinh Sáng Danh – Lạy Chúa Giêsu, xin tha tội chúng con, xin cứu chúng con khỏi sa hỏa ngục, xin đem các linh hồn lên thiên đàng, nhất là những linh hồn cần đến lòng Chúa thương xót hơn.</em></p>
+<p>Lạy Nữ Vương, Mẹ nhân lành, làm cho chúng con được sống, được vui, được cậy, thân lạy Mẹ! / Chúng con, con cháu Evà, ở chốn khách đày kêu đến cùng Bà, / chúng con ở nơi khóc lóc than thở kêu khẩn Bà thương. / Hỡi ôi! Bà là Chủ bầu chúng con, xin ghé mắt thương xem chúng con. / Đến sau khỏi đày, xin cho chúng con được thấy Đức Chúa Giêsu, Con lòng Bà gồm phúc lạ. / Ôi khoan thay, nhân thay, dịu thay, Thánh Maria trọn đời đồng trinh. Amen.</p>`,
+  },
+  {
+    slug: "kinh-man-coi-su-thuong",
+    next: "kinh-man-coi-su-mung",
+    readYesterday: false,
+    name: "Kinh Mân Côi",
+    topic: "Năm Sự Thương",
+    content: `<p>Năm Sự Thương chiêm ngắm cuộc thương khó của Đức Chúa Giêsu, từ vườn Cây Dầu cho đến khi chịu chết trên thánh giá. / Thường được ngắm vào ngày thứ Ba và thứ Sáu.</p>
+<p><em>Dấu Thánh Giá – Kinh Tin Kính – Kinh Lạy Cha – 3 Kinh Kính Mừng – Kinh Sáng Danh.</em></p>
+<p><strong>Thứ nhất</strong> thì ngắm: Đức Chúa Giêsu lo buồn đổ mồ hôi máu. Ta hãy xin cho được ăn năn tội nên.</p>
+<p><strong>Thứ hai</strong> thì ngắm: Đức Chúa Giêsu chịu đánh đòn. Ta hãy xin cho được hãm mình chịu khó bằng lòng.</p>
+<p><strong>Thứ ba</strong> thì ngắm: Đức Chúa Giêsu chịu đội mão gai. Ta hãy xin cho được chịu mọi sự sỉ nhục bằng lòng.</p>
+<p><strong>Thứ tư</strong> thì ngắm: Đức Chúa Giêsu vác cây Thánh Giá. Ta hãy xin cho được vác Thánh Giá theo chân Chúa.</p>
+<p><strong>Thứ năm</strong> thì ngắm: Đức Chúa Giêsu chịu chết trên cây Thánh Giá. Ta hãy xin cho được đóng đinh tính xác thịt vào Thánh Giá Chúa.</p>
+<p class="art-postheader"><em>Sau mỗi Sự: Kinh Lạy Cha – 10 Kinh Kính Mừng – Kinh Sáng Danh – Lạy Chúa Giêsu, xin tha tội chúng con, xin cứu chúng con khỏi sa hỏa ngục, xin đem các linh hồn lên thiên đàng, nhất là những linh hồn cần đến lòng Chúa thương xót hơn.</em></p>
+<p>Lạy Nữ Vương, Mẹ nhân lành, làm cho chúng con được sống, được vui, được cậy, thân lạy Mẹ! / Chúng con, con cháu Evà, ở chốn khách đày kêu đến cùng Bà, / chúng con ở nơi khóc lóc than thở kêu khẩn Bà thương. / Hỡi ôi! Bà là Chủ bầu chúng con, xin ghé mắt thương xem chúng con. / Đến sau khỏi đày, xin cho chúng con được thấy Đức Chúa Giêsu, Con lòng Bà gồm phúc lạ. / Ôi khoan thay, nhân thay, dịu thay, Thánh Maria trọn đời đồng trinh. Amen.</p>`,
+  },
+  {
+    slug: "kinh-man-coi-su-mung",
+    next: "kinh-man-coi-su-vui",
+    readYesterday: false,
+    name: "Kinh Mân Côi",
+    topic: "Năm Sự Mừng",
+    content: `<p>Năm Sự Mừng chiêm ngắm vinh quang Phục Sinh của Đức Chúa Giêsu và của Đức Mẹ. / Thường được ngắm vào ngày thứ Tư và Chúa Nhật.</p>
+<p><em>Dấu Thánh Giá – Kinh Tin Kính – Kinh Lạy Cha – 3 Kinh Kính Mừng – Kinh Sáng Danh.</em></p>
+<p><strong>Thứ nhất</strong> thì ngắm: Đức Chúa Giêsu sống lại. Ta hãy xin cho được sống lại thật về phần linh hồn.</p>
+<p><strong>Thứ hai</strong> thì ngắm: Đức Chúa Giêsu lên trời. Ta hãy xin cho được ái mộ những sự trên trời.</p>
+<p><strong>Thứ ba</strong> thì ngắm: Đức Chúa Thánh Thần hiện xuống. Ta hãy xin cho được lòng đầy dẫy mọi ơn Đức Chúa Thánh Thần.</p>
+<p><strong>Thứ tư</strong> thì ngắm: Đức Chúa Trời cho Đức Mẹ lên trời. Ta hãy xin ơn chết lành trong tay Đức Mẹ.</p>
+<p><strong>Thứ năm</strong> thì ngắm: Đức Chúa Trời thưởng Đức Mẹ trên trời. Ta hãy xin Đức Mẹ phù hộ cho ta được thưởng cùng Đức Mẹ trên nước Thiên đàng.</p>
+<p class="art-postheader"><em>Sau mỗi Sự: Kinh Lạy Cha – 10 Kinh Kính Mừng – Kinh Sáng Danh – Lạy Chúa Giêsu, xin tha tội chúng con, xin cứu chúng con khỏi sa hỏa ngục, xin đem các linh hồn lên thiên đàng, nhất là những linh hồn cần đến lòng Chúa thương xót hơn.</em></p>
+<p>Lạy Nữ Vương, Mẹ nhân lành, làm cho chúng con được sống, được vui, được cậy, thân lạy Mẹ! / Chúng con, con cháu Evà, ở chốn khách đày kêu đến cùng Bà, / chúng con ở nơi khóc lóc than thở kêu khẩn Bà thương. / Hỡi ôi! Bà là Chủ bầu chúng con, xin ghé mắt thương xem chúng con. / Đến sau khỏi đày, xin cho chúng con được thấy Đức Chúa Giêsu, Con lòng Bà gồm phúc lạ. / Ôi khoan thay, nhân thay, dịu thay, Thánh Maria trọn đời đồng trinh. Amen.</p>`,
+  },
 ];
 
 export function getSlug(slug) {

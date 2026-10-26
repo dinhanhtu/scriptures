@@ -3,6 +3,8 @@ import { useRouter } from "next/router";
 import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import Card from "../../components/card";
+import TtsButton from "../../components/tts-button";
+import { stripHtmlForSpeech } from "../../lib/speech";
 
 function ScripturePage() {
   const router = useRouter();
@@ -52,6 +54,9 @@ function ScripturePage() {
           Quay lại danh sách
         </button>
       </div>
+      <TtsButton
+        text={`${scripture.name}, ${scripture.topic}. ${stripHtmlForSpeech(scripture.content)}`}
+      />
 
       <Card
         title={scripture.topic}
