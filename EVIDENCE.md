@@ -8,4 +8,6 @@
 | Browser speech playback (`Nghe kinh`) | `hooks/useVietnameseSpeech.ts` (`window.speechSynthesis`) | verified | `Nghe kinh`, `Tạm dừng`, `Tiếp tục`, `Dừng đọc` |
 | Footer attribution `DAT` | Existing `components/footer.tsx:25` | verified | `DAT` |
 | Lottie praying-hands asset (`public/lottie/praying-hands.json`) | Bundled local file added from LottieFiles free public catalog | verified | Decorative `aria-hidden="true"` prayer emblem |
+| Vietnamese Order of Mass Ordinary (*Nghi Thức Thánh Lễ: Sám Hối, Thương Xót, Vinh Danh, Tin Kính, Thánh Thánh Thánh, Lạy Cha, Chiên Thiên Chúa*) | *Sách Lễ Rôma 2002* Vietnamese translation approved 2005 (`hdgmvietnam.com` / UB Phụng Tự HĐGMVN) | verified | Exact liturgical responses (`Lm:` / `Cđ:`) |
+| Sample Mass Lectionary readings (*Chúa Nhật XX Thường Niên Năm A*: `Is 56,1.6-7`, `Tv 66`, `Rm 11,13-15.29-32`, `Mt 4,23`, `Mt 15,21-28`) | HĐGMVN Lectionary (`hdgmvietnam.com`, Bản dịch CGKPV) | verified | Labelled sample Mass set editable in `/worship/editor` |
 | Privacy Policy / Terms URLs, user counts, parish endorsements | none | blocked | omit |

@@ -25,6 +25,9 @@ function Footer() {
             <Link href="/#kinh-man-coi" className="min-h-11 inline-flex items-center hover:text-marian transition-colors duration-150">
               Kinh Mân Côi
             </Link>
+            <Link href="/worship" className="min-h-11 inline-flex items-center hover:text-marian transition-colors duration-150">
+              Trình Chiếu Thánh Lễ
+            </Link>
           </nav>
         </div>
 

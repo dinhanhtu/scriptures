@@ -3,14 +3,20 @@ import Layout from "../components/layout/layout";
 import "../styles/globals.css";
 import ConvexClientProvider from "./ConvexClientProvider";
 
+type ExtendedPage = AppProps["Component"] & { fullBleed?: boolean };
+
 function MyApp({ Component, pageProps }: AppProps) {
+  const fullBleed = (Component as ExtendedPage).fullBleed === true;
   return (
     <ConvexClientProvider>
-      <Layout>
+      {fullBleed ? (
         <Component {...pageProps} />
-      </Layout>
+      ) : (
+        <Layout>
+          <Component {...pageProps} />
+        </Layout>
+      )}
     </ConvexClientProvider>
   );
 }
-
 export default MyApp;

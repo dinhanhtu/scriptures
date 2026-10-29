@@ -9,6 +9,7 @@
  */
 
 import type * as scriptures from "../scriptures.js";
+import type * as worship from "../worship.js";
 
 import type {
   ApiFromModules,
@@ -18,6 +19,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   scriptures: typeof scriptures;
+  worship: typeof worship;
 }>;
 
 /**

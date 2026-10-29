@@ -5,7 +5,7 @@ import { useRouter } from "next/router";
 function Navbar() {
   const router = useRouter();
   const onHome = router.pathname === "/";
-
+  const onWorship = router.pathname.startsWith("/worship");
   return (
     <header className="sticky top-0 z-40 bg-paper/95 border-b border-rule">
       <nav
@@ -38,7 +38,7 @@ function Navbar() {
           </Link>
           <Link
             href="/#tuan-9-ngay"
-            className="inline-flex items-center min-h-11 px-2.5 sm:px-3 rounded-md whitespace-nowrap text-muted hover:text-ink transition-colors duration-150"
+            className="hidden sm:inline-flex items-center min-h-11 px-3 rounded-md whitespace-nowrap text-muted hover:text-ink transition-colors duration-150"
           >
             Tuần 9 Ngày
           </Link>
@@ -47,6 +47,15 @@ function Navbar() {
             className="hidden sm:inline-flex items-center min-h-11 px-3 rounded-md whitespace-nowrap text-muted hover:text-ink transition-colors duration-150"
           >
             Mân Côi
+          </Link>
+          <Link
+            href="/worship"
+            aria-current={onWorship ? "page" : undefined}
+            className={`inline-flex items-center min-h-11 px-2.5 sm:px-3 rounded-md whitespace-nowrap transition-colors duration-150 ${
+              onWorship ? "text-rubric font-semibold" : "text-muted hover:text-ink"
+            }`}
+          >
+            Thánh Lễ
           </Link>
         </div>
       </nav>

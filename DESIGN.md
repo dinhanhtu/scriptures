@@ -23,7 +23,7 @@ Source: user-approved *Sách Kinh Giấy Kem* direction (custom material derivat
 - `--color-marian` / `--color-marian-fg` (primary action): `#19345E` / `#FFFDF9` (**12.20:1** AAA; `#19345E` on `#FAF6EE` is **11.50:1**)
 - `--color-rubric` / `--color-rubric-tint` (liturgical red accent): `#8F2429` (**7.94:1** on `#FAF6EE`, **8.43:1** on `#FFFDF9`, **7.40:1** on `#F7ECEA`)
 - `--color-rule` / `--color-focus`: `#D8CEBC` / `#19345E`
-
+- **Big-Screen Projector Dark (`sanctuary-dark` on `/worship/[slug]/present`):** canvas `#0B1220`, primary lyric/reading text `#FAF6EE` (**17.4:1** AAA), liturgical gold rubric `#F5C451` (**11.6:1** AAA), muted priest prompt `#94A3B8` (**7.1:1** AAA) — eliminates projector glare in church sanctuaries while keeping an instant toggle to *Sách Kinh Giấy Kem* (`#FAF6EE`).
 ## Type
 Source: user preference — preserved established `Inter` typeface (Google Fonts SIL OFL, full Vietnamese glyph coverage):
 - **Display & Headings:** `Inter` (700, 800) — hero `clamp(2.25rem, 4.5vw, 3.5rem)`, line-height `1.08`, tracking `-0.025em`.
@@ -37,11 +37,12 @@ Source: user preference — preserved established `Inter` typeface (Google Fonts
 - **Masthead (`Navbar`):** sticky warm-paper bar with Marian cross mark, *Sách Kinh* title, and direct links (*Trang chủ*, *Tuần 9 Ngày*, *Kinh Mân Côi*).
 - **Today's Lectern (Hero Anchor):** figurative SVG Rosary medallion + weekday-aware 4-mystery selector previewing real DB mysteries.
 - **Novena Ledger:** 9-row Roman-numeral (`I–IX`) ordered index with rubric numerals, serif day heading, and prayer opening line.
-- **Prayer Folio (`Card` + `TtsButton`):** sibling day/mystery switcher, audio lectern bar (`Nghe kinh` / `Tạm dừng` / `Dừng`) + `A- / A / A+` font scale, rubric-colored `<em>` responses, styled `/` breath-pause marks, drop cap on opening paragraph.
+- **Prayer Folio (`Card` + `TtsButton`):** sibling day/mystery switcher, audio lectern bar (`Nghe kinh` / `Tạm dừng` / `Dừng`) + `A- / A / A+` font scale, rubric-colored `<em>` responses, styled `/` breath-pause marks.
+- **Worship Slide Projector & Remote (`/worship`, `/worship/editor`, `/worship/[slug]/present`, `/worship/[slug]/control`):** full-bleed `100vw × 100vh` big-screen slide stage with liturgical vestment color indicator (`Xanh`, `Trắng`, `Đỏ`, `Tím`), bold congregation (`Cđ:`) responses, auto-interleaved *Đáp Ca* & hymn refrains, auto-hiding presenter dock, and PIN-synced mobile controller with current + next slide preview.
 
 ## Composition
-`masthead → 7/5 missal hero + interactive Rosary lectern → connected rubric rule into 9-day Novena ledger → full-bleed Marian invocation band → 2×2 Rosary mystery folio → colophon footer`
-
+- Home (`/`): `masthead → 7/5 missal hero + Rosary lectern → parish worship projector banner → 9-day Novena ledger → Marian invocation band → 2×2 Rosary mystery folio → colophon footer`
+- Worship Projector (`/worship/[slug]/present`): `full-bleed liturgical slide stage (kicker + citation → large reading/lyric body → bold congregation response) + auto-hiding bottom control dock`
 ## Motion
 - `160–220ms` opacity/color/border transitions on interactive controls; SVG bead highlight on mystery tab switch; Lottie praying-hands emblem on loading & `/404` (paused under `prefers-reduced-motion: reduce`).
 

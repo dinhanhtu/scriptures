@@ -54,17 +54,14 @@ export default function Home() {
             </div>
 
             <div className="mt-8 pt-6 border-t border-rule flex flex-wrap items-center gap-3">
-              <Link
-                href={novenaDays[0] ? `/scriptures/${novenaDays[0].slug}` : "#tuan-9-ngay"}
-                className="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 bg-marian text-marian-fg text-sm font-medium rounded-md hover:bg-marian-hover transition-colors duration-150"
-              >
+              <Link href={novenaDays[0] ? `/scriptures/${novenaDays[0].slug}` : "#tuan-9-ngay"} className="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 bg-marian text-marian-fg text-sm font-medium rounded-md hover:bg-marian-hover transition-colors duration-150">
                 Bắt đầu Ngày Thứ Nhất <span aria-hidden="true">&rarr;</span>
               </Link>
-              <Link
-                href="#kinh-man-coi"
-                className="inline-flex items-center min-h-11 px-4 py-2.5 border border-rule bg-sheet text-ink text-sm font-medium rounded-md hover:border-marian transition-colors duration-150"
-              >
-                Xem Bốn Mùa Mân Côi
+              <Link href="/worship" className="inline-flex items-center gap-2 min-h-11 px-4 py-2.5 border border-rubric/40 bg-rubric-tint text-rubric text-sm font-semibold rounded-md hover:border-rubric transition-colors duration-150">
+                Chiếu Slide Thánh Lễ <span aria-hidden="true">&rarr;</span>
+              </Link>
+              <Link href="#kinh-man-coi" className="inline-flex items-center min-h-11 px-4 py-2.5 border border-rule bg-sheet text-ink text-sm font-medium rounded-md hover:border-marian transition-colors duration-150">
+                Bốn Mùa Mân Côi
               </Link>
             </div>
           </div>
