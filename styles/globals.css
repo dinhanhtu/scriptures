@@ -1,36 +1,115 @@
 @import "tailwindcss";
 
 @theme {
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --color-brand-blue: #4d4ae8;
+
+  --color-paper: #faf6ee;
+  --color-sheet: #fffdf9;
+  --color-sunken: #f2ebdd;
+  --color-ink: #1f1c18;
+  --color-muted: #5c5347;
+  --color-marian: #19345e;
+  --color-marian-hover: #122747;
+  --color-marian-fg: #fffdf9;
+  --color-rubric: #8f2429;
+  --color-rubric-tint: #f7ecea;
+  --color-rule: #d8cebc;
+  --color-brand-blue: #19345e;
 }
 
 @layer base {
-  html,
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
   body {
-    @apply text-slate-900 antialiased min-h-screen;
     font-family: var(--font-sans);
-    /* Subtle modern mesh-like gradient */
-    background-color: #f8fafc;
-    background-image: 
-      radial-gradient(at 0% 0%, rgba(77, 74, 232, 0.05) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, rgba(59, 130, 246, 0.05) 0px, transparent 50%),
-      radial-gradient(at 100% 100%, rgba(77, 74, 232, 0.05) 0px, transparent 50%),
-      radial-gradient(at 0% 100%, rgba(59, 130, 246, 0.05) 0px, transparent 50%);
-    background-attachment: fixed;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background-color: var(--color-rubric-tint);
+    color: var(--color-rubric);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-marian);
+    outline-offset: 2px;
   }
 
   a {
-    @apply text-brand-blue no-underline transition-colors duration-200;
-  }
-
-  a:hover {
-    @apply text-blue-700;
+    color: inherit;
+    text-decoration: none;
   }
 }
 
 @layer components {
-  .card {
-    @apply p-6 rounded-2xl bg-white/80 backdrop-blur-md border border-white/20 shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-1;
+  .missal-folio {
+    background-color: var(--color-sheet);
+    border: 1px solid var(--color-rule);
+    box-shadow: inset 0 0 0 4px var(--color-sheet), inset 0 0 0 5px rgba(216, 206, 188, 0.55);
+  }
+
+  .rubric-kicker {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-rubric);
+  }
+
+  .prayer-prose {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    line-height: 1.8;
+    max-width: 65ch;
+  }
+
+  .prayer-prose p {
+    margin-bottom: 1.5rem;
+  }
+
+  .prayer-prose p:last-child {
+    margin-bottom: 0;
+  }
+  .prayer-prose em {
+    color: var(--color-rubric);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .prayer-prose strong {
+    color: var(--color-marian);
+    font-weight: 600;
+  }
+
+  .prayer-prose .caesura {
+    color: var(--color-rubric);
+    opacity: 0.55;
+    padding-inline: 0.12em;
+    font-style: normal;
+    user-select: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
