@@ -74,25 +74,9 @@ export const PART_GROUP_LABELS: Record<WorshipPartGroup, string> = {
   "ket-le": "Nghi Thức Kết Lễ",
 };
 
-export const PROPER_SECTION_KINDS: readonly WorshipSectionKind[] = [
-  "ca-nhap-le",
-  "bai-doc-1",
-  "dap-ca",
-  "bai-doc-2",
-  "tung-ho-tin-mung",
-  "tin-mung",
-  "loi-nguyen-tin-huu",
-  "ca-dang-le",
-  "ca-hiep-le",
-  "ca-ket-le",
-];
-
-export const LITURGICAL_COLORS: Record<
-  LiturgicalColor,
-  { label: string; swatch: string; projectorAccent: string }
-> = {
-  green: { label: "Xanh · Thường Niên", swatch: "#1E6B43", projectorAccent: "#4ADE80" },
-  white: { label: "Trắng / Vàng · Lễ Trọng & Đức Mẹ", swatch: "#B78628", projectorAccent: "#F5C451" },
-  red: { label: "Đỏ · Chúa Thánh Thần & Tử Đạo", swatch: "#991B1B", projectorAccent: "#F87171" },
-  purple: { label: "Tím · Mùa Chay & Mùa Vọng", swatch: "#5B21B6", projectorAccent: "#C084FC" },
+export const LITURGICAL_COLORS: Record<LiturgicalColor, { short: string; label: string; swatch: string }> = {
+  green: { short: "Xanh", label: "Xanh · Thường Niên", swatch: "#356444" },
+  white: { short: "Trắng/Vàng", label: "Trắng / Vàng · Lễ Trọng & Đức Mẹ", swatch: "#F5C451" },
+  red: { short: "Đỏ", label: "Đỏ · Chúa Thánh Thần & Tử Đạo", swatch: "#8F2429" },
+  purple: { short: "Tím", label: "Tím · Mùa Chay & Mùa Vọng", swatch: "#704579" },
 };

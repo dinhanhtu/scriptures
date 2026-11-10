@@ -1,65 +1,76 @@
 import Link from "next/link";
-import Image from "next/image";
 import { useRouter } from "next/router";
 
-function Navbar() {
-  const router = useRouter();
-  const onHome = router.pathname === "/";
-  const onWorship = router.pathname.startsWith("/worship");
-  return (
-    <header className="sticky top-0 z-40 bg-paper/95 border-b border-rule">
-      <nav
-        aria-label="Điều hướng chính"
-        className="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between min-h-16 py-2 gap-3"
-      >
-        <Link href="/" className="inline-flex items-center gap-2.5 min-h-11 shrink-0 group">
-          <span className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg overflow-hidden border border-rule shrink-0">
-            <Image src="/logo.svg" alt="Biểu tượng Sách Kinh" fill className="object-cover" />
-          </span>
-          <span className="flex flex-col leading-none">
-            <span className="text-lg sm:text-xl font-bold tracking-tight text-ink whitespace-nowrap group-hover:text-marian transition-colors duration-150">
-              Sách Kinh
-            </span>
-            <span className="hidden sm:inline text-[11px] font-medium tracking-wider uppercase text-muted mt-0.5 whitespace-nowrap">
-              Mẹ Hằng Cứu Giúp &amp; Mân Côi
-            </span>
-          </span>
-        </Link>
+const NAV_ITEMS = [
+  { href: "/", label: "Sách kinh", match: (path: string) => !path.startsWith("/worship") },
+  { href: "/worship", label: "Thánh Lễ", match: (path: string) => path.startsWith("/worship") },
+] as const;
 
-        <div className="flex items-center gap-0.5 sm:gap-2 text-xs sm:text-sm font-medium">
+function navItemClass(active: boolean, block: boolean) {
+  const base = `inline-flex items-center justify-center min-h-[52px] px-5 rounded-xl text-base transition-colors duration-150 ${
+    block ? "flex-1 font-semibold" : "font-medium"
+  }`;
+  if (active) return `${base} bg-rubric-tint border border-rubric text-rubric font-semibold`;
+  return block
+    ? `${base} bg-sheet border border-rule text-ink hover:border-marian`
+    : `${base} border border-transparent text-muted hover:text-ink`;
+}
+
+function Navbar() {
+  const { pathname } = useRouter();
+  const sectionLabel = pathname.startsWith("/worship") ? "Thánh Lễ" : "Cầu nguyện";
+
+  return (
+    <>
+      <header className="sticky top-0 z-40 bg-sheet border-b border-rule md:border-transparent">
+        <nav
+          aria-label="Điều hướng chính"
+          className="max-w-[1440px] mx-auto flex items-center justify-between gap-4 p-6 md:px-12"
+        >
           <Link
             href="/"
-            aria-current={onHome ? "page" : undefined}
-            className={`inline-flex items-center min-h-11 px-2.5 sm:px-3 rounded-md whitespace-nowrap transition-colors duration-150 ${
-              onHome ? "text-rubric font-semibold" : "text-muted hover:text-ink"
-            }`}
+            className="text-[1.375rem] md:text-2xl font-bold leading-[1.45] text-marian hover:text-marian-hover"
           >
-            Trang chủ
+            Sách Kinh
           </Link>
-          <Link
-            href="/#tuan-9-ngay"
-            className="hidden sm:inline-flex items-center min-h-11 px-3 rounded-md whitespace-nowrap text-muted hover:text-ink transition-colors duration-150"
-          >
-            Tuần 9 Ngày
-          </Link>
-          <Link
-            href="/#kinh-man-coi"
-            className="hidden sm:inline-flex items-center min-h-11 px-3 rounded-md whitespace-nowrap text-muted hover:text-ink transition-colors duration-150"
-          >
-            Mân Côi
-          </Link>
-          <Link
-            href="/worship"
-            aria-current={onWorship ? "page" : undefined}
-            className={`inline-flex items-center min-h-11 px-2.5 sm:px-3 rounded-md whitespace-nowrap transition-colors duration-150 ${
-              onWorship ? "text-rubric font-semibold" : "text-muted hover:text-ink"
-            }`}
-          >
-            Thánh Lễ
-          </Link>
-        </div>
+          <span className="md:hidden rubric-kicker font-semibold">{sectionLabel}</span>
+          <div className="hidden md:flex items-center gap-2">
+            {NAV_ITEMS.map((item) => {
+              const active = item.match(pathname);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={navItemClass(active, false)}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      </header>
+
+      <nav
+        aria-label="Điều hướng nhanh"
+        className="md:hidden fixed inset-x-0 bottom-0 z-40 flex gap-3 p-3 bg-sheet border-t border-rule"
+      >
+        {NAV_ITEMS.map((item) => {
+          const active = item.match(pathname);
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={navItemClass(active, true)}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
       </nav>
-    </header>
+    </>
   );
 }
 

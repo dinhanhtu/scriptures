@@ -95,7 +95,7 @@ function WorshipPresentPage() {
 
   if (!set) {
     return (
-      <div className="fixed inset-0 bg-[#0B1220] text-[#FAF6EE] flex items-center justify-center">
+      <div className="fixed inset-0 bg-night text-night-text flex items-center justify-center">
         <p className="text-base opacity-80">
           {set === undefined ? "Đang mở màn hình trình chiếu…" : "Không tìm thấy bộ lễ."}
         </p>
@@ -108,17 +108,15 @@ function WorshipPresentPage() {
   return (
     <main onMouseMove={revealDock} onClick={revealDock} className="fixed inset-0 overflow-hidden select-none">
       <Head>
-        <title>{set.title} · Trình Chiếu Thánh Lễ</title>
+        <title>{`${set.title} · Trình Chiếu Thánh Lễ`}</title>
       </Head>
 
       <WorshipSlideCanvas
         slide={current}
         totalSlides={slides.length}
-        liturgicalColor={set.liturgicalColor}
         theme={theme}
         blanked={blanked}
         fontScale={fontScale}
-        mode="stage"
       />
 
       <WorshipProjectorDock

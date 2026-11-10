@@ -1,131 +1,116 @@
-import { PART_GROUP_LABELS, WorshipSection } from "../lib/worship-types";
+import { Check } from "lucide-react";
+import { WorshipSection, WorshipSectionKind } from "../lib/worship-types";
+import { FIELD_INPUT, FIELD_LABEL } from "./worship-info-card";
 
 interface WorshipSectionEditorProps {
   section: WorshipSection;
+  number: number;
   slideCount: number;
   onChange: (updated: WorshipSection) => void;
 }
 
-export default function WorshipSectionEditor({
-  section,
-  slideCount,
-  onChange,
-}: WorshipSectionEditorProps) {
-  const showRefrain =
-    section.kind === "ca-nhap-le" ||
-    section.kind === "dap-ca" ||
-    section.kind === "tung-ho-tin-mung" ||
-    section.kind === "loi-nguyen-tin-huu" ||
-    section.kind === "ca-dang-le" ||
-    section.kind === "ca-hiep-le" ||
-    section.kind === "ca-ket-le";
+const REFRAIN: Partial<Record<WorshipSectionKind, [string, string]>> = {
+  "ca-nhap-le": ["Điệp khúc", "Tự động lặp lại sau mỗi phiên khúc."],
+  "dap-ca": ["Câu đáp", "Tự động xen kẽ sau mỗi câu Thánh Vịnh."],
+  "tung-ho-tin-mung": ["Câu tung hô", "Ha-lê-lui-a, hoặc câu tung hô Mùa Chay."],
+  "loi-nguyen-tin-huu": ["Câu thưa cộng đoàn", "Mặc định: Xin Chúa nhậm lời chúng con."],
+  "ca-dang-le": ["Điệp khúc", "Tự động lặp lại sau mỗi phiên khúc."],
+  "ca-hiep-le": ["Điệp khúc", "Tự động lặp lại sau mỗi phiên khúc."],
+  "ca-ket-le": ["Điệp khúc", "Tự động lặp lại sau mỗi phiên khúc."],
+};
 
-  const refrainLabel =
-    section.kind === "dap-ca"
-      ? "Câu Đáp (tự động xen kẽ sau mỗi câu Thánh Vịnh)"
-      : section.kind === "tung-ho-tin-mung"
-        ? "Câu Tung Hô (Ha-lê-lui-a / Mùa Chay)"
-        : section.kind === "loi-nguyen-tin-huu"
-          ? "Câu thưa cộng đoàn (mặc định: Xin Chúa nhậm lời chúng con.)"
-          : "Điệp khúc (tự động lặp lại sau mỗi phiên khúc)";
+const ACCLAMATION: Partial<Record<WorshipSectionKind, string>> = {
+  "tin-mung": "Câu xướng đầu Tin Mừng",
+  "ca-dang-le": "Lời thưa Tiến Lễ (để trống nếu bỏ qua)",
+  "ca-hiep-le": "Kinh Rước Lễ Thiêng Liêng (để trống nếu bỏ qua)",
+  "ca-ket-le": "Nghi thức Giải tán trước Ca Kết Lễ",
+};
 
-  const showAcclamation =
-    section.kind === "tin-mung" ||
-    section.kind === "ca-dang-le" ||
-    section.kind === "ca-hiep-le" ||
-    section.kind === "ca-ket-le";
-
-  const acclamationLabel =
-    section.kind === "tin-mung"
-      ? "Câu xướng đầu Tin Mừng (ví dụ: Tin Mừng Chúa Giêsu Kitô theo thánh Mát-thêu.)"
-      : section.kind === "ca-hiep-le"
-        ? "Kinh Rước Lễ Thiêng Liêng (chiếu cuối phần Hiệp Lễ, để trống nếu bỏ qua)"
-        : section.kind === "ca-dang-le"
-          ? "Lời thưa Tiến Lễ (để trống nếu bỏ qua)"
-          : "Nghi thức Giải tán trước Ca Kết Lễ";
+export default function WorshipSectionEditor({ section, number, slideCount, onChange }: WorshipSectionEditorProps) {
+  const refrain = REFRAIN[section.kind];
+  const acclamationLabel = ACCLAMATION[section.kind];
+  const id = (field: string) => `${section.kind}-${field}`;
 
   return (
-    <section
-      className={`missal-folio rounded-lg p-5 sm:p-6 transition-opacity duration-150 ${
-        section.enabled ? "" : "opacity-60"
-      }`}
-    >
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-rule">
-        <div>
-          <p className="rubric-kicker">{PART_GROUP_LABELS[section.group]}</p>
-          <h3 className="text-lg sm:text-xl font-bold text-ink mt-0.5">{section.label}</h3>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-semibold px-2.5 py-1 rounded bg-sunken text-muted">
-            {section.enabled ? `${slideCount} slide` : "Đang tắt"}
+    <section aria-labelledby={id("title")} className="rounded-2xl bg-sheet border border-rule p-6 flex flex-col gap-5">
+      <div className="flex items-start justify-between gap-3">
+        <h2 id={id("title")} className="text-2xl font-semibold leading-[1.45] text-ink">
+          {String(number).padStart(2, "0")} / {section.label}
+        </h2>
+        <label className="shrink-0 inline-flex items-center gap-1.5 min-h-11 px-2 rounded-lg text-sm font-semibold text-marian cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-marian">
+          <input
+            type="checkbox"
+            checked={section.enabled}
+            onChange={(e) => onChange({ ...section, enabled: e.target.checked })}
+            className="sr-only"
+          />
+          <span
+            aria-hidden="true"
+            className={`inline-flex items-center justify-center w-4 h-4 rounded border ${
+              section.enabled ? "border-marian" : "border-rule"
+            }`}
+          >
+            {section.enabled && <Check className="w-3 h-3" strokeWidth={3} />}
           </span>
-          <label className="inline-flex items-center gap-2 min-h-11 px-3 rounded border border-rule bg-paper text-xs font-semibold cursor-pointer">
-            <input
-              type="checkbox"
-              checked={section.enabled}
-              onChange={(e) => onChange({ ...section, enabled: e.target.checked })}
-              className="w-4 h-4 accent-marian"
-            />
-            <span>Chiếu phần này</span>
-          </label>
-        </div>
+          {section.enabled ? "Chiếu" : "Không chiếu"}
+        </label>
       </div>
 
-      {section.enabled && (
-        <div className="mt-4 space-y-4">
-          <div>
-            <label className="block text-xs font-semibold text-muted mb-1">
-              Trích dẫn Thánh Kinh / Tên bài hát
-            </label>
-            <input
-              type="text"
-              value={section.reference}
-              onChange={(e) => onChange({ ...section, reference: e.target.value })}
-              placeholder="Ví dụ: Mt 15, 21-28 hoặc Tv 33 · Hãy Nếm Thử"
-              className="w-full min-h-11 px-3.5 py-2 rounded border border-rule bg-paper text-sm text-ink"
-            />
-          </div>
+      <div>
+        <label htmlFor={id("reference")} className={FIELD_LABEL}>Trích dẫn Thánh Kinh / Tên bài hát</label>
+        <input
+          id={id("reference")}
+          type="text"
+          value={section.reference}
+          onChange={(e) => onChange({ ...section, reference: e.target.value })}
+          placeholder="Ví dụ: Mt 15, 21-28 hoặc Tv 33 · Hãy Nếm Thử"
+          className={FIELD_INPUT}
+        />
+      </div>
 
-          {showRefrain && (
-            <div>
-              <label className="block text-xs font-semibold text-muted mb-1">
-                {refrainLabel}
-              </label>
-              <textarea
-                rows={2}
-                value={section.refrain ?? ""}
-                onChange={(e) => onChange({ ...section, refrain: e.target.value })}
-                className="w-full p-3 rounded border border-rule bg-paper text-sm text-ink leading-relaxed"
-              />
-            </div>
-          )}
+      {refrain && (
+        <div>
+          <label htmlFor={id("refrain")} className={FIELD_LABEL}>{refrain[0]}</label>
+          <input
+            id={id("refrain")}
+            type="text"
+            value={section.refrain ?? ""}
+            onChange={(e) => onChange({ ...section, refrain: e.target.value })}
+            aria-describedby={id("refrain-hint")}
+            className={FIELD_INPUT}
+          />
+          <p id={id("refrain-hint")} className="mt-1.5 text-sm text-muted">{refrain[1]}</p>
+        </div>
+      )}
 
-          <div>
-            <label className="block text-xs font-semibold text-muted mb-1">
-              Nội dung (nhấn Enter 2 lần để tách câu hát / đoạn slide; dùng &ldquo;Lm:&rdquo; và &ldquo;Cđ:&rdquo; cho đối đáp)
-            </label>
-            <textarea
-              rows={5}
-              value={section.body}
-              onChange={(e) => onChange({ ...section, body: e.target.value })}
-              className="w-full p-3 rounded border border-rule bg-paper text-sm text-ink leading-relaxed"
-            />
-          </div>
+      <div>
+        <label htmlFor={id("body")} className={FIELD_LABEL}>Nội dung</label>
+        <textarea
+          id={id("body")}
+          rows={7}
+          value={section.body}
+          onChange={(e) => onChange({ ...section, body: e.target.value })}
+          placeholder="Nhập nội dung phần này…"
+          aria-describedby={id("body-hint")}
+          className={`${FIELD_INPUT} py-3 leading-[1.6]`}
+        />
+        <p id={id("body-hint")} className="mt-1.5 text-sm leading-[1.45] text-muted">
+          Xuống dòng hai lần để tách slide. Dùng &ldquo;Lm:&rdquo; và &ldquo;Cđ:&rdquo; cho lời đối đáp.
+          <br />
+          {section.enabled ? `Phần này tạo ${slideCount} slide.` : "Phần này đang tắt, không chiếu."}
+        </p>
+      </div>
 
-          {showAcclamation && (
-            <div>
-              <label className="block text-xs font-semibold text-muted mb-1">
-                {acclamationLabel}
-              </label>
-              <textarea
-                rows={2}
-                value={section.acclamation ?? ""}
-                onChange={(e) => onChange({ ...section, acclamation: e.target.value })}
-                className="w-full p-3 rounded border border-rule bg-paper text-sm text-ink leading-relaxed"
-              />
-            </div>
-          )}
+      {acclamationLabel && (
+        <div>
+          <label htmlFor={id("acclamation")} className={FIELD_LABEL}>{acclamationLabel}</label>
+          <textarea
+            id={id("acclamation")}
+            rows={2}
+            value={section.acclamation ?? ""}
+            onChange={(e) => onChange({ ...section, acclamation: e.target.value })}
+            className={`${FIELD_INPUT} py-3 leading-[1.6]`}
+          />
         </div>
       )}
     </section>

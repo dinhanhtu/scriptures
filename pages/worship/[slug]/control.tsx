@@ -4,11 +4,13 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
-import WorshipSlideCanvas from "../../../components/worship-slide-canvas";
+import WorshipPinForm from "../../../components/worship-pin-form";
+import WorshipRemoteLive from "../../../components/worship-remote-live";
+import { SAMPLE_WORSHIP_SLUG } from "../../../lib/worship-sample";
 import { compileWorshipSlides, getSectionAnchors } from "../../../lib/worship-slides";
-import { ProjectorTheme } from "../../../lib/worship-types";
+import { ProjectorTheme, WorshipSlide } from "../../../lib/worship-types";
 
-export default function WorshipRemoteControlPage() {
+function WorshipRemoteControlPage() {
   const router = useRouter();
   const slug = typeof router.query.slug === "string" ? router.query.slug : null;
   const set = useQuery(api.worship.getBySlug, slug ? { slug } : "skip");
@@ -17,7 +19,8 @@ export default function WorshipRemoteControlPage() {
 
   const [pin, setPin] = useState("");
   const [unlocked, setUnlocked] = useState(false);
-  const [authError, setAuthError] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!slug) return;
@@ -31,158 +34,91 @@ export default function WorshipRemoteControlPage() {
   }, [slug, set, checkPin]);
 
   const slides = useMemo(() => (set ? compileWorshipSlides(set) : []), [set]);
-  const sectionAnchors = useMemo(() => getSectionAnchors(slides), [slides]);
+  const anchors = useMemo(() => getSectionAnchors(slides), [slides]);
 
-  const sendCommand = async (patch: {
-    activeSlide?: number;
-    blanked?: boolean;
-    theme?: ProjectorTheme;
-  }) => {
-    if (!slug || !set) return;
-    setAuthError(null);
-    try {
-      await setLiveState({ slug, pin, ...patch });
-    } catch (err) {
-      setAuthError(err instanceof Error ? err.message : "Không thể gửi lệnh điều khiển.");
+  const unlock = async () => {
+    if (!slug) return;
+    setChecking(true);
+    setError(null);
+    const ok = await checkPin({ slug, pin });
+    setChecking(false);
+    if (ok) {
+      window.sessionStorage.setItem(`worship-pin:${slug}`, pin.trim());
+      setUnlocked(true);
+    } else {
+      setError("Mã PIN chưa đúng. Xin kiểm tra lại.");
     }
   };
 
-  if (!set) {
-    return (
-      <div className="max-w-lg mx-auto px-4 py-16 text-center text-sm text-muted">
-        {set === undefined ? "Đang kết nối điều khiển…" : "Không tìm thấy bộ lễ."}
-      </div>
-    );
-  }
+  const sendCommand = async (patch: { activeSlide?: number; blanked?: boolean; theme?: ProjectorTheme }) => {
+    if (!slug || !set) return;
+    setError(null);
+    try {
+      await setLiveState({ slug, pin, ...patch });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Không thể gửi lệnh điều khiển.");
+    }
+  };
 
-  const activeIdx = Math.min(Math.max(0, set.activeSlide), Math.max(0, slides.length - 1));
-  const currentSlide = slides[activeIdx];
-  const nextSlide = slides[activeIdx + 1];
+  const sectionNumber = (slide: WorshipSlide) => {
+    const idx = set ? set.sections.findIndex((s) => s.kind === slide.sectionKind) : -1;
+    return String(idx + 1).padStart(2, "0");
+  };
+
+  const activeIdx = set ? Math.min(Math.max(0, set.activeSlide), Math.max(0, slides.length - 1)) : 0;
 
   return (
-    <div className="max-w-lg mx-auto px-4 py-6 space-y-5">
+    <div className="min-h-dvh bg-night text-night-text">
       <Head>
-        <title>Điều Khiển · {set.title}</title>
+        <title>{`Điều khiển · ${set?.title ?? "Thánh Lễ"}`}</title>
       </Head>
-
-      <div className="flex items-center justify-between gap-2">
-        <Link href="/worship" className="min-h-11 inline-flex items-center text-xs font-semibold text-muted hover:text-marian">
-          &larr; Bộ Lễ
-        </Link>
-        <Link href={`/worship/${set.slug}/present`} target="_blank" className="min-h-11 inline-flex items-center px-3 rounded border border-rule bg-sheet text-xs font-semibold text-marian">
-          Mở Màn Hình Chiếu &#8599;
-        </Link>
-      </div>
-
-      <div>
-        <p className="rubric-kicker">Điều Khiển Trực Tiếp</p>
-        <h1 className="text-xl font-bold text-ink mt-0.5">{set.title}</h1>
-      </div>
-
-      {!unlocked ? (
-        <form
-          onSubmit={async (e) => {
-            e.preventDefault();
-            if (!slug) return;
-            setAuthError(null);
-            const ok = await checkPin({ slug, pin });
-            if (ok) {
-              window.sessionStorage.setItem(`worship-pin:${slug}`, pin.trim());
-              setUnlocked(true);
-            } else {
-              setAuthError("Mã PIN chưa đúng.");
-            }
-          }}
-          className="missal-folio rounded-lg p-5 space-y-3"
-        >
-          <label className="block text-xs font-semibold text-muted">
-            Nhập mã PIN để điều khiển màn hình lớn
-            {set.slug === "chua-nhat-20-thuong-nien-a" ? " (Bộ mẫu: 1234)" : ""}
-          </label>
-          <div className="flex gap-2">
-            <input required type="password" inputMode="numeric" value={pin} onChange={(e) => setPin(e.target.value)} placeholder="Mã PIN" className="flex-1 min-h-11 px-3.5 py-2 rounded border border-rule bg-paper text-sm text-ink" />
-            <button type="submit" className="min-h-11 px-5 rounded bg-marian text-marian-fg text-sm font-semibold cursor-pointer">
-              Mở khóa
-            </button>
-          </div>
-          {authError && <p className="text-xs text-rubric font-medium">{authError}</p>}
-        </form>
-      ) : (
-        <>
-          <div className="rounded-lg overflow-hidden border border-rule aspect-video shadow-sm">
-            <WorshipSlideCanvas
-              slide={currentSlide}
-              totalSlides={slides.length}
-              liturgicalColor={set.liturgicalColor}
-              theme={set.theme}
-              blanked={set.blanked}
-              mode="preview"
-            />
-          </div>
-
-          <div className="p-3.5 rounded-lg bg-sunken/75 border border-rule text-xs space-y-1">
-            <p className="font-bold text-rubric uppercase tracking-wider">Sắp tới</p>
-            {nextSlide ? (
-              <p className="text-ink font-medium leading-relaxed">
-                [{nextSlide.sectionLabel}] {nextSlide.lines[0]?.text.slice(0, 95)}
-              </p>
-            ) : (
-              <p className="text-muted">Đã ở slide cuối cùng.</p>
-            )}
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <button type="button" disabled={activeIdx <= 0} onClick={() => void sendCommand({ activeSlide: activeIdx - 1, blanked: false })} className="min-h-14 rounded-lg border border-rule bg-sheet text-ink font-bold text-base disabled:opacity-40 cursor-pointer">
-              &larr; Slide trước
-            </button>
-            <button type="button" disabled={activeIdx >= slides.length - 1} onClick={() => void sendCommand({ activeSlide: activeIdx + 1, blanked: false })} className="min-h-14 rounded-lg bg-marian text-marian-fg font-bold text-base disabled:opacity-40 cursor-pointer">
-              Slide tiếp &rarr;
-            </button>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <button
-              type="button"
-              onClick={() => void sendCommand({ blanked: !set.blanked })}
-              className={`min-h-11 rounded-md text-xs font-semibold border cursor-pointer ${
-                set.blanked ? "bg-rubric text-marian-fg border-rubric" : "bg-sheet text-ink border-rule"
-              }`}
-            >
-              {set.blanked ? "Hiện lại chữ trên màn hình" : "Tắt chữ (Lúc Bài Giảng)"}
-            </button>
-            <button
-              type="button"
-              onClick={() => void sendCommand({ theme: set.theme === "sanctuary-dark" ? "missal-ivory" : "sanctuary-dark" })}
-              className="min-h-11 rounded-md text-xs font-semibold border border-rule bg-sheet text-ink cursor-pointer"
-            >
-              {set.theme === "sanctuary-dark" ? "Đổi sang nền Giấy Kem" : "Đổi sang nền Tối"}
-            </button>
-          </div>
-
-          {authError && <p className="text-xs text-rubric font-medium">{authError}</p>}
-
-          <section className="missal-folio rounded-lg p-4 space-y-2.5">
-            <p className="rubric-kicker">Chuyển Nhanh Phần Phụng Vụ</p>
-            <div className="flex flex-wrap gap-1.5">
-              {sectionAnchors.map((anchor) => {
-                const isCurrent = currentSlide?.sectionKind === anchor.sectionKind;
-                return (
-                  <button
-                    key={anchor.sectionKind}
-                    type="button"
-                    onClick={() => void sendCommand({ activeSlide: anchor.index, blanked: false })}
-                    className={`min-h-11 px-3 py-1.5 rounded text-xs font-semibold border cursor-pointer ${
-                      isCurrent ? "bg-marian text-marian-fg border-marian" : "bg-paper text-ink border-rule"
-                    }`}
-                  >
-                    {anchor.sectionKind === "cover" ? "Mở đầu" : anchor.sectionLabel}
-                  </button>
-                );
-              })}
+      <main className="max-w-md mx-auto min-h-dvh flex flex-col px-6 py-6">
+        {unlocked && set ? (
+          <header className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase leading-[1.45] text-gold">Điều khiển</p>
+              <h1 className="mt-3 text-xl font-semibold leading-[1.45]">{set.title}</h1>
             </div>
-          </section>
-        </>
-      )}
+            <p className="shrink-0 whitespace-nowrap text-xs leading-[1.45] text-night-muted">Đã kết nối</p>
+          </header>
+        ) : (
+          <header className="flex items-center justify-between gap-4">
+            <Link href="/worship" className="text-[1.375rem] font-bold leading-[1.45]">Sách Kinh</Link>
+            <p className="text-xs font-bold uppercase leading-[1.45] text-gold">Điều khiển</p>
+          </header>
+        )}
+
+        {!set ? (
+          <p className="flex-1 flex items-center text-base text-night-muted">
+            {set === undefined ? "Đang kết nối điều khiển…" : "Không tìm thấy bộ lễ."}
+          </p>
+        ) : unlocked ? (
+          <WorshipRemoteLive
+            slug={set.slug}
+            slides={slides}
+            anchors={anchors}
+            activeIdx={activeIdx}
+            blanked={set.blanked}
+            theme={set.theme}
+            error={error}
+            sectionNumber={sectionNumber}
+            onCommand={(patch) => void sendCommand(patch)}
+          />
+        ) : (
+          <WorshipPinForm
+            pin={pin}
+            error={error}
+            checking={checking}
+            isSample={set.slug === SAMPLE_WORSHIP_SLUG}
+            onPin={setPin}
+            onSubmit={() => void unlock()}
+          />
+        )}
+      </main>
     </div>
   );
 }
+
+WorshipRemoteControlPage.fullBleed = true;
+
+export default WorshipRemoteControlPage;

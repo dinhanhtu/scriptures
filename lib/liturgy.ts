@@ -16,16 +16,6 @@ export interface RosaryMysteryMeta {
 
 export const ROMAN_DAYS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"] as const;
 
-export const WEEKDAY_NAMES_VI = [
-  "Chúa Nhật",
-  "Thứ Hai",
-  "Thứ Ba",
-  "Thứ Tư",
-  "Thứ Năm",
-  "Thứ Sáu",
-  "Thứ Bảy",
-] as const;
-
 export const ROSARY_MYSTERIES: readonly RosaryMysteryMeta[] = [
   {
     slug: "kinh-man-coi-su-vui",
@@ -82,4 +72,11 @@ export function extractOpeningExcerpt(html: string, maxChars = 135): string {
 // without touching HTML closing tags like </p> or </em>.
 export function formatPrayerHtml(html: string): string {
   return html.replace(/(?<=\s)\/(?![^<]*>)/g, '<span class="caesura">/</span> ');
+}
+
+// Rosary entries open with an introductory paragraph that the reader shows as a lead.
+export function splitLeadParagraph(html: string): { lead: string | null; body: string } {
+  const match = html.match(/^\s*<p[^>]*>[\s\S]*?<\/p>/i);
+  if (!match) return { lead: null, body: html };
+  return { lead: extractOpeningExcerpt(match[0], 400), body: html.slice(match[0].length) };
 }

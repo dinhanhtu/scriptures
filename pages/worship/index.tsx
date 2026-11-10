@@ -4,8 +4,23 @@ import Link from "next/link";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import PrayerAnimation from "../../components/prayer-animation";
+import { OUTLINE_BUTTON, PRIMARY_BUTTON } from "../../lib/button-styles";
+import { SAMPLE_WORSHIP_SLUG } from "../../lib/worship-sample";
 import { compileWorshipSlides } from "../../lib/worship-slides";
 import { LITURGICAL_COLORS } from "../../lib/worship-types";
+
+const SCREENS = [
+  ["01", "Soạn trên máy tính", "Điền bài đọc, lời nguyện và thánh ca."],
+  ["02", "Chiếu cho cộng đoàn", "Chữ lớn, tương phản cao trên máy chiếu."],
+  ["03", "Điều khiển bằng điện thoại", "Nhập mã PIN để chuyển slide trong Thánh Lễ."],
+] as const;
+
+const MASS_PARTS = [
+  ["I", "Đầu Lễ", "Nhập Lễ · Sám Hối", "Vinh Danh"],
+  ["II", "Lời Chúa", "Bài đọc · Tin Mừng", "Tin Kính · Lời nguyện"],
+  ["III", "Thánh Thể", "Dâng Lễ · Thánh Thánh Thánh", "Lạy Cha · Hiệp Lễ"],
+  ["IV", "Kết Lễ", "Phép Lành", "Ca Kết Lễ"],
+] as const;
 
 export default function WorshipHubPage() {
   const sets = useQuery(api.worship.list);
@@ -20,110 +35,114 @@ export default function WorshipHubPage() {
   }, [sets, ensureSample]);
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <div className="max-w-[1440px] mx-auto p-6 md:px-16 md:py-14">
       <Head>
-        <title>Trình Chiếu Thánh Lễ · Sách Kinh</title>
+        <title>Thánh Lễ · Sách Kinh</title>
         <meta
           name="description"
-          content="Trình chiếu slide phụng vụ Thánh Lễ trên màn hình lớn nhà thờ: Ca Nhập Lễ, Bài Đọc, Đáp Ca, Tin Mừng, Hiệp Lễ, Kết Lễ và điều khiển từ xa qua điện thoại."
+          content="Soạn đủ 15 phần Thánh Lễ, trình chiếu trên màn hình lớn nhà thờ và điều khiển từ điện thoại bằng mã PIN."
         />
       </Head>
 
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-rule">
+      <section className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <p className="rubric-kicker mb-2">Phụng Vụ Cộng Đoàn &middot; Màn Hình Lớn</p>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight leading-[1.08]">
-            Trình Chiếu Slide Thánh Lễ
+          <p className="rubric-kicker">Phụng vụ cộng đoàn</p>
+          <h1 className="mt-4 text-[2rem] md:text-5xl font-bold leading-[1.45] text-ink">
+            Chuẩn bị lời ca.
+            <br />
+            Sẵn sàng Thánh Lễ.
           </h1>
-          <p className="text-base text-muted leading-relaxed max-w-2xl mt-3">
-            Hỗ trợ trọn vẹn bốn phần Thánh Lễ: Đầu Lễ, Lời Chúa (Bài Đọc I &amp; II, Đáp Ca,
-            Tung Hô, Tin Mừng, Tin Kính, Lời Nguyện Tín Hữu), Thánh Thể (Dâng Lễ, Thánh
-            Thánh Thánh, Lạy Cha, Hiệp Lễ) và Kết Lễ.
+          <p className="mt-4 text-base md:text-lg leading-[1.45] text-muted">
+            Soạn đủ 15 phần, trình chiếu rõ ràng và điều khiển từ điện thoại.
           </p>
         </div>
-
-        <Link
-          href="/worship/editor"
-          className="shrink-0 inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 bg-marian text-marian-fg text-sm font-semibold rounded-md hover:bg-marian-hover transition-colors duration-150"
-        >
-          <span>+ Soạn Bộ Lễ Mới</span>
+        <Link href="/worship/editor" className={`${PRIMARY_BUTTON} shrink-0`}>
+          <span aria-hidden="true">+</span> Soạn bộ lễ mới
         </Link>
-      </div>
+      </section>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-8 text-xs">
-        {[
-          ["1. Đầu Lễ", "Ca Nhập Lễ · Sám Hối · Vinh Danh"],
-          ["2. Lời Chúa", "Bài Đọc I, II · Đáp Ca · Tin Mừng · Nguyện Chung"],
-          ["3. Thánh Thể", "Ca Dâng Lễ · Thánh! · Lạy Cha · Ca Hiệp Lễ"],
-          ["4. Kết Lễ", "Phép Lành · Giải Tán · Ca Kết Lễ"],
-        ].map(([title, desc]) => (
-          <div key={title} className="p-3.5 rounded-lg bg-sunken/70 border border-rule">
-            <p className="font-bold text-rubric">{title}</p>
-            <p className="text-muted mt-1 leading-snug">{desc}</p>
-          </div>
-        ))}
-      </div>
-
-      {sets === undefined ? (
-        <div className="flex flex-col items-center justify-center py-20 gap-2">
-          <PrayerAnimation size={88} />
-          <p className="text-sm text-muted">Đang tải danh sách bộ lễ…</p>
-        </div>
-      ) : (
-        <div className="space-y-5">
-          {sets.map((item) => {
-            const slides = compileWorshipSlides(item);
-            const color = LITURGICAL_COLORS[item.liturgicalColor] ?? LITURGICAL_COLORS.green;
-            const enabledCount = item.sections.filter((s) => s.enabled).length;
-            return (
-              <article
-                key={item.slug}
-                className="missal-folio rounded-lg p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center gap-2.5 mb-2">
-                    <span
-                      className="inline-block w-2.5 h-2.5 rounded-full"
-                      style={{ backgroundColor: color.swatch }}
-                    />
-                    <span className="rubric-kicker">{color.label}</span>
-                    <span className="text-xs text-muted">
-                      &middot; {enabledCount} phần &middot; {slides.length} slide
+      <div className="mt-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_376px] gap-8 items-start">
+        <section aria-labelledby="sets-title" className="flex flex-col gap-4">
+          <h2 id="sets-title" className="text-2xl font-semibold leading-[1.45] text-ink">
+            Bộ lễ của bạn
+          </h2>
+          {sets === undefined ? (
+            <div className="flex flex-col items-center py-16 gap-2">
+              <PrayerAnimation size={88} />
+              <p className="text-sm text-muted">Đang tải danh sách bộ lễ…</p>
+            </div>
+          ) : (
+            sets.map((item) => {
+              const color = LITURGICAL_COLORS[item.liturgicalColor] ?? LITURGICAL_COLORS.green;
+              const slideCount = compileWorshipSlides(item).length;
+              const partCount = item.sections.filter((s) => s.enabled).length;
+              return (
+                <article key={item.slug} className="rounded-2xl bg-sheet border border-rule p-6 md:p-8">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-ink">
+                    <span className="inline-flex items-center gap-2">
+                      <span aria-hidden="true" className="w-3 h-3 rounded-full" style={{ backgroundColor: color.swatch }} />
+                      {color.label}
                     </span>
+                    {item.slug === SAMPLE_WORSHIP_SLUG && (
+                      <span className="text-xs font-medium uppercase text-muted">Bản minh họa</span>
+                    )}
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
-                    {item.title}
-                  </h2>
-                  {item.dateLabel && (
-                    <p className="text-sm text-muted mt-1">{item.dateLabel}</p>
-                  )}
-                </div>
+                  <h3 className="mt-5 text-2xl md:text-[2rem] font-semibold leading-[1.45] text-ink">{item.title}</h3>
+                  <p className="mt-4 text-base leading-[1.45] text-muted">
+                    {item.dateLabel && <>{item.dateLabel}<br /></>}
+                    {partCount} phần · {slideCount} slide trình chiếu
+                  </p>
+                  <div className="mt-6 flex flex-wrap items-center gap-3">
+                    <Link href={`/worship/editor?slug=${item.slug}`} className={PRIMARY_BUTTON}>
+                      Mở soạn lễ
+                    </Link>
+                    <Link href={`/worship/${item.slug}/present`} className={OUTLINE_BUTTON}>
+                      Mở màn hình chiếu <span aria-hidden="true">&rarr;</span>
+                    </Link>
+                    <Link
+                      href={`/worship/${item.slug}/control`}
+                      className="inline-flex items-center min-h-[52px] px-2 text-base font-medium text-marian underline-offset-4 hover:underline"
+                    >
+                      Điều khiển từ điện thoại
+                    </Link>
+                  </div>
+                </article>
+              );
+            })
+          )}
+        </section>
 
-                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                  <Link
-                    href={`/worship/${item.slug}/present`}
-                    className="inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2.5 bg-marian text-marian-fg text-sm font-semibold rounded-md hover:bg-marian-hover transition-colors duration-150"
-                  >
-                    Chiếu Màn Hình Lớn <span aria-hidden="true">&rarr;</span>
-                  </Link>
-                  <Link
-                    href={`/worship/${item.slug}/control`}
-                    className="inline-flex items-center justify-center min-h-11 px-4 py-2.5 border border-rubric/40 bg-rubric-tint text-rubric text-sm font-semibold rounded-md hover:border-rubric transition-colors duration-150"
-                  >
-                    Điều Khiển Điện Thoại
-                  </Link>
-                  <Link
-                    href={`/worship/editor?slug=${item.slug}`}
-                    className="inline-flex items-center justify-center min-h-11 px-4 py-2.5 border border-rule bg-paper text-ink text-sm font-medium rounded-md hover:border-marian transition-colors duration-150"
-                  >
-                    Biên Soạn
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      )}
+        <aside className="rounded-2xl bg-sunken/70 border border-rule p-6 md:p-8">
+          <h2 className="text-[1.75rem] font-semibold leading-[1.45] text-marian">
+            Một bộ lễ,
+            <br />
+            ba màn hình.
+          </h2>
+          <ol className="mt-6 flex flex-col gap-6">
+            {SCREENS.map(([num, title, desc]) => (
+              <li key={num} className="grid grid-cols-[2rem_1fr] gap-x-2">
+                <span className="text-sm font-bold leading-[1.45] text-rubric">{num}</span>
+                <span className="text-base font-semibold leading-[1.45] text-ink">{title}</span>
+                <span className="col-start-2 mt-1 text-sm leading-[1.45] text-muted">{desc}</span>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      </div>
+
+      <ol aria-label="Bốn phần Thánh Lễ" className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {MASS_PARTS.map(([num, title, line1, line2]) => (
+          <li key={num} className="rounded-xl bg-sheet border border-rule p-5">
+            <p className="text-sm font-bold text-rubric">{num}</p>
+            <p className="mt-3 text-xl font-semibold leading-[1.45] text-ink">{title}</p>
+            <p className="mt-2 text-sm leading-[1.45] text-muted">
+              {line1}
+              <br />
+              {line2}
+            </p>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

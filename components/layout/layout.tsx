@@ -8,7 +8,7 @@ interface LayoutProps {
 
 function Layout({ children }: LayoutProps) {
   return (
-    <div className="flex flex-col min-h-screen bg-paper text-ink">
+    <div className="flex flex-col min-h-screen bg-paper text-ink pb-[77px] md:pb-0">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-marian focus:text-marian-fg focus:rounded"

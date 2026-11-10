@@ -4,25 +4,21 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
-import Card from "../../components/card";
+import ListeningControls from "../../components/listening-controls";
 import PrayerAnimation from "../../components/prayer-animation";
-import TtsButton from "../../components/tts-button";
 import { stripHtmlForSpeech } from "../../lib/speech";
-import {
-  formatPrayerHtml,
-  getRosaryMeta,
-  ROMAN_DAYS,
-  ROSARY_MYSTERIES,
-} from "../../lib/liturgy";
+import { OUTLINE_BUTTON } from "../../lib/button-styles";
+import { formatPrayerHtml, getRosaryMeta, ROMAN_DAYS, splitLeadParagraph } from "../../lib/liturgy";
 
 type FontScale = "sm" | "md" | "lg";
 
-const FONT_SCALE_SIZE: Record<FontScale, string> = {
-  sm: "1rem",
-  md: "1.125rem",
-  lg: "1.25rem",
-};
-
+// Font size only; .prayer-prose keeps the 36/22 line-height ratio at every step.
+const FONT_SCALE_SIZE: Record<FontScale, string> = { sm: "1.1875rem", md: "1.375rem", lg: "1.625rem" };
+const FONT_SCALE_OPTIONS = [
+  ["sm", "A−", "Chữ nhỏ"],
+  ["md", "A", "Chữ vừa"],
+  ["lg", "A+", "Chữ lớn"],
+] as const;
 const STORAGE_KEY = "sach-kinh-font-scale";
 
 function ScripturePage() {
@@ -32,9 +28,7 @@ function ScripturePage() {
 
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "sm" || saved === "md" || saved === "lg") {
-      setFontScale(saved);
-    }
+    if (saved === "sm" || saved === "md" || saved === "lg") setFontScale(saved);
   }, []);
 
   const updateFontScale = (next: FontScale) => {
@@ -43,156 +37,120 @@ function ScripturePage() {
   };
 
   const currentSlug = typeof slug === "object" && slug !== null ? slug[0] : null;
-  const scripture = useQuery(
-    api.scriptures.getBySlug,
-    currentSlug ? { slug: currentSlug } : "skip"
-  );
+  const scripture = useQuery(api.scriptures.getBySlug, currentSlug ? { slug: currentSlug } : "skip");
   const allScripture = useQuery(api.scriptures.getAll);
 
   if (scripture === undefined) {
     return (
-      <div className="flex flex-col justify-center items-center py-32 gap-2">
+      <div className="min-h-screen bg-paper flex flex-col justify-center items-center gap-2">
         <PrayerAnimation size={96} />
-        <p className="font-serif italic text-sm text-muted">Đang mở bài kinh…</p>
+        <p className="text-sm text-muted">Đang mở bài kinh…</p>
       </div>
     );
   }
 
   if (scripture === null) {
     return (
-      <div className="max-w-xl mx-auto px-4 py-20 text-center">
+      <main className="min-h-screen bg-paper max-w-xl mx-auto px-6 py-20 text-center">
         <PrayerAnimation size={104} loop={false} className="mx-auto mb-3" />
-        <p className="rubric-kicker mb-2">Không Tìm Thấy</p>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-ink mb-3">
-          Chưa có bài kinh này trong Sách Kinh
-        </h1>
-        <p className="font-serif text-muted text-base mb-6">
-          Xin quay về mục lục để chọn ngày Tuần Cửu Nhật hoặc Năm Sự Mân Côi.
-        </p>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 bg-marian text-marian-fg text-sm font-medium rounded-md hover:bg-marian-hover transition-colors duration-150"
-        >
-          <span aria-hidden="true">&larr;</span>
-          <span>Về mục lục Sách Kinh</span>
+        <p className="rubric-kicker mb-2">Không tìm thấy</p>
+        <h1 className="text-[2rem] font-bold leading-[1.45] text-ink mb-3">Chưa có bài kinh này</h1>
+        <p className="text-muted text-base mb-6">Xin quay về mục lục để chọn ngày Tuần Cửu Nhật hoặc Năm Sự Mân Côi.</p>
+        <Link href="/" className={OUTLINE_BUTTON}>
+          <span aria-hidden="true">&larr;</span> Về mục lục
         </Link>
-      </div>
+      </main>
     );
   }
 
   const isRosary = scripture.name === "Kinh Mân Côi";
-  const rosaryMeta = getRosaryMeta(scripture.slug);
-  const siblings = isRosary
-    ? ROSARY_MYSTERIES.map((m) =>
-        (allScripture ?? []).find((s) => s.slug === m.slug)
-      ).filter((s): s is NonNullable<typeof s> => Boolean(s))
-    : (allScripture ?? [])
-        .filter((s) => s.name === scripture.name)
-        .sort((a, b) => a.order - b.order);
-
+  const bookLabel = isRosary ? "Kinh Mân Côi" : "Tuần Cửu Nhật";
+  const listHref = isRosary ? "/#kinh-man-coi" : "/#tuan-9-ngay";
+  const novenaIndex = (allScripture ?? [])
+    .filter((s) => s.name === scripture.name)
+    .sort((a, b) => a.order - b.order)
+    .findIndex((s) => s.slug === scripture.slug);
+  const kicker = isRosary
+    ? (getRosaryMeta(scripture.slug)?.daysLabel ?? bookLabel)
+    : `Ngày ${ROMAN_DAYS[novenaIndex] ?? novenaIndex + 1}`;
+  const { lead, body } = isRosary ? splitLeadParagraph(scripture.content) : { lead: null, body: scripture.content };
   const nextEntry = (allScripture ?? []).find((s) => s.slug === scripture.next);
-  const nextLabel = nextEntry
-    ? `${isRosary ? "Tiếp theo" : "Ngày tiếp"}: ${nextEntry.topic}`
-    : isRosary
-      ? "Mầu nhiệm tiếp theo"
-      : "Ngày tiếp theo";
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <div className="min-h-screen bg-paper text-ink flex flex-col">
       <Head>
-        <title>
-          {scripture.topic} — {scripture.name} | Sách Kinh
-        </title>
+        <title>{`${scripture.topic} · ${bookLabel} | Sách Kinh`}</title>
       </Head>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <Link
-          href={isRosary ? "/#kinh-man-coi" : "/#tuan-9-ngay"}
-          className="inline-flex items-center gap-2 min-h-11 text-sm font-medium text-muted hover:text-marian transition-colors duration-150"
-        >
-          <span aria-hidden="true">&larr;</span>
-          <span>Mục lục {scripture.name}</span>
-        </Link>
-      </div>
+      <header className="sticky top-0 z-30 bg-sheet px-5 py-4">
+        <div className="max-w-[720px] mx-auto flex items-center gap-3">
+          <Link
+            href={listHref}
+            aria-label={`Về mục lục ${bookLabel}`}
+            className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-sheet border border-rule text-ink text-lg hover:border-marian transition-colors duration-150"
+          >
+            <span aria-hidden="true">&larr;</span>
+          </Link>
+          <p className="text-lg font-semibold leading-[1.45] text-marian">{bookLabel}</p>
+        </div>
+      </header>
 
-      {siblings.length > 1 && (
-        <nav
-          aria-label={`Chọn bài trong ${scripture.name}`}
-          className="flex flex-wrap items-center gap-1.5 mb-6"
-        >
-          {siblings.map((item, idx) => {
-            const active = item.slug === scripture.slug;
-            const chipLabel = isRosary
-              ? (getRosaryMeta(item.slug)?.shortLabel ?? item.topic)
-              : `Ngày ${ROMAN_DAYS[idx] ?? idx + 1}`;
-            return (
-              <Link
-                key={item.slug}
-                href={`/scriptures/${item.slug}`}
-                aria-current={active ? "page" : undefined}
-                className={`inline-flex items-center justify-center min-h-11 px-3 py-1.5 rounded text-xs font-semibold border transition-colors duration-150 ${
-                  active
-                    ? "bg-marian text-marian-fg border-marian"
-                    : "bg-sheet text-muted border-rule hover:text-ink hover:border-marian/45"
-                }`}
-              >
-                {chipLabel}
-              </Link>
-            );
-          })}
-        </nav>
-      )}
-
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 p-3 rounded-lg bg-sunken/70 border border-rule">
-        <TtsButton
-          text={`${scripture.name}, ${scripture.topic}. ${stripHtmlForSpeech(scripture.content)}`}
-        />
+      <main id="main-content" className="flex-1 w-full max-w-[720px] mx-auto px-6 pt-6 pb-10">
+        <p className="rubric-kicker">{kicker}</p>
+        <h1 className="mt-2 text-[2rem] font-bold leading-[1.45] text-ink">{scripture.topic}</h1>
+        {lead && <p className="mt-2 text-lg leading-[1.45] text-muted max-w-[34ch]">{lead}</p>}
 
         <div
           role="group"
           aria-label="Cỡ chữ bài kinh"
-          className="inline-flex items-center gap-1 ml-auto"
+          className="mt-6 mb-8 grid grid-cols-3 gap-1 p-1 rounded-xl bg-sunken/60 border border-rule/60"
         >
-          <span className="text-xs text-muted mr-1.5">Cỡ chữ</span>
-          {(
-            [
-              ["sm", "A-"],
-              ["md", "A"],
-              ["lg", "A+"],
-            ] as const
-          ).map(([key, label]) => (
+          {FONT_SCALE_OPTIONS.map(([key, label, name]) => (
             <button
               key={key}
               type="button"
+              aria-label={name}
               aria-pressed={fontScale === key}
               onClick={() => updateFontScale(key)}
-              className={`min-h-11 min-w-11 px-2.5 rounded text-xs font-semibold border transition-colors duration-150 cursor-pointer ${
+              className={`min-h-[52px] rounded-lg text-base font-semibold border transition-colors duration-150 cursor-pointer ${
                 fontScale === key
-                  ? "bg-ink text-paper border-ink"
-                  : "bg-sheet text-muted border-rule hover:text-ink"
+                  ? "bg-marian text-marian-fg border-marian"
+                  : "bg-sheet text-ink border-rule hover:border-marian"
               }`}
             >
               {label}
             </button>
           ))}
         </div>
-      </div>
 
-      <Card
-        title={scripture.topic}
-        subtitle={scripture.name}
-        rubricMeta={rosaryMeta?.daysLabel}
-        link={`/scriptures/${scripture.next}`}
-        linkName={nextLabel}
-      >
         <div
           className="prayer-prose"
           style={{ fontSize: FONT_SCALE_SIZE[fontScale] }}
-          dangerouslySetInnerHTML={{ __html: formatPrayerHtml(scripture.content) }}
+          dangerouslySetInnerHTML={{ __html: formatPrayerHtml(body) }}
         />
-      </Card>
+      </main>
+
+      <div className="sticky bottom-0 z-30">
+        <ListeningControls text={`${bookLabel}, ${scripture.topic}. ${stripHtmlForSpeech(scripture.content)}`} />
+        <nav aria-label="Chuyển bài" className="bg-paper px-5 py-4">
+          <div className="max-w-[720px] mx-auto grid grid-cols-2 gap-3">
+            <Link href={listHref} className={OUTLINE_BUTTON}>
+              <span aria-hidden="true">&larr;</span> {isRosary ? "Mầu nhiệm" : "Chín ngày"}
+            </Link>
+            <Link
+              href={`/scriptures/${scripture.next}`}
+              aria-label={nextEntry ? `Tiếp: ${nextEntry.topic}` : "Bài tiếp theo"}
+              className={OUTLINE_BUTTON}
+            >
+              Tiếp <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+        </nav>
+      </div>
     </div>
   );
 }
+
+ScripturePage.fullBleed = true;
 
 export default ScripturePage;

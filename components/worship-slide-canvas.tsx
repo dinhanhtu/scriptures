@@ -1,158 +1,84 @@
-import {
-  LITURGICAL_COLORS,
-  LiturgicalColor,
-  ProjectorTheme,
-  WorshipSlide,
-} from "../lib/worship-types";
+import { ProjectorTheme, WorshipSlide } from "../lib/worship-types";
 
 export type ProjectorFontScale = "sm" | "md" | "lg";
 
 interface WorshipSlideCanvasProps {
   slide: WorshipSlide | undefined;
   totalSlides: number;
-  liturgicalColor: LiturgicalColor;
   theme: ProjectorTheme;
   blanked: boolean;
   fontScale?: ProjectorFontScale;
-  mode?: "stage" | "preview";
 }
 
-const STAGE_TEXT_SIZE: Record<ProjectorFontScale, string> = {
-  sm: "clamp(1.6rem, 3.3vw, 3.1rem)",
-  md: "clamp(1.9rem, 4vw, 3.85rem)",
-  lg: "clamp(2.2rem, 4.7vw, 4.5rem)",
-};
+const SCALE: Record<ProjectorFontScale, number> = { sm: 0.85, md: 1, lg: 1.15 };
+
+// Figma frame 05 is 1920×1080: 96px safe area, 112/156 congregation text, 32px kicker.
+// Sizes are expressed against that frame and capped by height so 4:3 screens fit too.
+const px = (value: number, scale = 1) =>
+  `min(${((value / 1920) * 100 * scale).toFixed(3)}vw, ${((value / 1080) * 100 * scale).toFixed(3)}vh)`;
 
 export default function WorshipSlideCanvas({
   slide,
   totalSlides,
-  liturgicalColor,
   theme,
   blanked,
   fontScale = "md",
-  mode = "stage",
 }: WorshipSlideCanvasProps) {
   const isDark = theme === "sanctuary-dark";
-  const colorMeta = LITURGICAL_COLORS[liturgicalColor] ?? LITURGICAL_COLORS.green;
-  const accentHex = isDark ? colorMeta.projectorAccent : colorMeta.swatch;
-  const isPreview = mode === "preview";
-
-  const surfaceCls = isDark
-    ? "bg-[#0B1220] text-[#FAF6EE]"
-    : "bg-paper text-ink";
-  const rubricColor = isDark ? "#F5C451" : "#8F2429";
-  const mutedCls = isDark ? "text-slate-400" : "text-muted";
+  const surface = isDark ? "bg-night text-night-text" : "bg-paper text-ink";
+  const kicker = isDark ? "text-gold" : "text-rubric";
+  const muted = isDark ? "text-night-muted" : "text-muted";
+  const scale = SCALE[fontScale];
 
   if (blanked) {
     return (
-      <div
-        className={`relative w-full h-full flex items-center justify-center select-none ${
-          isDark ? "bg-[#050811] text-slate-700" : "bg-paper text-rule"
-        }`}
-      >
-        <span className={isPreview ? "text-xs" : "text-2xl"} aria-label="Màn hình đang tạm tắt chữ">
-          &#10016;
-        </span>
-      </div>
+      <div className={`w-full h-full ${isDark ? "bg-[#050811]" : "bg-paper"}`} aria-label="Màn hình đang tạm tắt chữ" />
     );
   }
 
   if (!slide) {
     return (
-      <div className={`w-full h-full flex items-center justify-center ${surfaceCls}`}>
-        <p className="text-sm opacity-70">Chưa có nội dung trình chiếu.</p>
+      <div className={`w-full h-full flex items-center justify-center ${surface}`}>
+        <p className={muted} style={{ fontSize: px(32) }}>Chưa có nội dung trình chiếu.</p>
       </div>
     );
   }
 
   const isCover = slide.sectionKind === "cover";
+  const centered =
+    isCover || slide.isRefrain || slide.lines.every((line) => line.role === "congregation");
 
   return (
-    <div className={`relative w-full h-full flex flex-col justify-between ${surfaceCls}`}>
-      <div
-        className="w-full h-1.5 shrink-0"
-        style={{ backgroundColor: accentHex }}
-        aria-hidden="true"
-      />
-
-      <header
-        className={`flex flex-wrap items-center justify-between gap-2 shrink-0 ${
-          isPreview ? "px-4 pt-3 text-[11px]" : "px-8 sm:px-14 pt-6 sm:pt-8 text-xs sm:text-base"
-        }`}
-      >
-        <div className="flex flex-wrap items-center gap-2 font-semibold uppercase tracking-[0.14em]">
-          <span style={{ color: rubricColor }}>{slide.groupLabel}</span>
-          {!isCover && (
-            <>
-              <span className={mutedCls}>&middot;</span>
-              <span>{slide.sectionLabel}</span>
-            </>
-          )}
-          {slide.badge && (
-            <span
-              className="px-2 py-0.5 rounded text-[0.78em] font-bold tracking-wider"
-              style={{
-                backgroundColor: isDark ? "rgba(245, 196, 81, 0.14)" : "#F7ECEA",
-                color: rubricColor,
-              }}
-            >
-              {slide.badge}
-            </span>
-          )}
-        </div>
-        <div className={`font-medium tabular-nums ${mutedCls}`}>
-          {slide.reference && <span className="mr-3">{slide.reference}</span>}
-          <span>
-            {slide.index + 1}/{totalSlides}
-          </span>
-        </div>
+    <div className={`w-full h-full flex flex-col ${surface}`} style={{ padding: px(96) }}>
+      <header className="flex items-start justify-between gap-8 font-semibold uppercase leading-[1.45]">
+        <p className={kicker} style={{ fontSize: px(32) }}>
+          {isCover ? slide.groupLabel : slide.sectionLabel}
+        </p>
+        {slide.badge && (
+          <p className={`${muted} font-medium text-right`} style={{ fontSize: px(24) }}>
+            {slide.badge}
+          </p>
+        )}
       </header>
 
-      <div
-        className={`flex-1 flex flex-col justify-center mx-auto w-full ${
-          isPreview ? "px-4 py-3 max-w-none" : "px-8 sm:px-16 py-6 max-w-6xl"
-        } ${isCover || slide.isRefrain ? "text-center items-center" : ""}`}
-      >
+      <div className={`flex-1 flex flex-col justify-center ${centered ? "items-center text-center" : "items-start"}`}>
         {isCover ? (
-          <div className="space-y-4">
-            <div className={isPreview ? "text-lg" : "text-3xl sm:text-4xl"} style={{ color: rubricColor }}>
-              &#10016;
-            </div>
-            <h1
-              className="font-extrabold tracking-tight leading-[1.12]"
-              style={{ fontSize: isPreview ? "1.35rem" : STAGE_TEXT_SIZE[fontScale] }}
-            >
-              {slide.sectionLabel}
-            </h1>
-            {slide.reference && (
-              <p className={`${isPreview ? "text-xs" : "text-lg sm:text-2xl"} font-medium ${mutedCls}`}>
-                {slide.reference}
-              </p>
-            )}
-          </div>
+          <h1 className="font-bold leading-[1.39] max-w-[80%]" style={{ fontSize: px(112, scale) }}>
+            {slide.sectionLabel}
+          </h1>
         ) : (
-          <div className={isPreview ? "space-y-2" : "space-y-5 sm:space-y-7"}>
+          <div className="flex flex-col max-w-[88%]" style={{ gap: px(32) }}>
             {slide.lines.map((line, i) => {
               if (line.role === "rubric") {
                 return (
-                  <p
-                    key={i}
-                    className={`italic font-medium ${isPreview ? "text-xs" : "text-base sm:text-2xl"}`}
-                    style={{ color: rubricColor }}
-                  >
+                  <p key={i} className={`${kicker} italic font-medium`} style={{ fontSize: px(32, scale) }}>
                     {line.text}
                   </p>
                 );
               }
               if (line.role === "leader") {
                 return (
-                  <p
-                    key={i}
-                    className={`leading-[1.45] font-normal ${mutedCls}`}
-                    style={{
-                      fontSize: isPreview ? "0.9rem" : `calc(${STAGE_TEXT_SIZE[fontScale]} * 0.78)`,
-                    }}
-                  >
+                  <p key={i} className={`${muted} leading-[1.45]`} style={{ fontSize: px(64, scale) }}>
                     {line.text}
                   </p>
                 );
@@ -161,17 +87,10 @@ export default function WorshipSlideCanvas({
               return (
                 <p
                   key={i}
-                  className={`leading-[1.38] ${isCong ? "font-extrabold" : "font-semibold"}`}
-                  style={{
-                    fontSize: isPreview ? "1rem" : STAGE_TEXT_SIZE[fontScale],
-                    color: isCong && slide.isRefrain ? rubricColor : undefined,
-                  }}
+                  className={`leading-[1.39] ${isCong ? "font-bold" : "font-semibold"}`}
+                  style={{ fontSize: px(isCong ? 112 : 80, scale) }}
                 >
-                  {isCong && !slide.isRefrain && (
-                    <span className="mr-2 font-bold" style={{ color: rubricColor }}>
-                      Đáp:
-                    </span>
-                  )}
+                  {isCong && !centered && <span className={`${kicker} mr-[0.3em]`}>Đáp:</span>}
                   {line.text}
                 </p>
               );
@@ -180,15 +99,13 @@ export default function WorshipSlideCanvas({
         )}
       </div>
 
-      <footer className={`shrink-0 ${isPreview ? "px-4 pb-3 min-h-6" : "px-8 sm:px-14 pb-28 sm:pb-32 min-h-14"}`}>
-        {slide.footerResponse && (
-          <div
-            className={`border-t pt-3 font-bold ${isDark ? "border-slate-800" : "border-rule"} ${isPreview ? "text-xs" : "text-lg sm:text-2xl"}`}
-            style={{ color: rubricColor }}
-          >
-            {slide.footerResponse}
-          </div>
-        )}
+      <footer className={`flex items-end justify-between gap-8 ${muted}`} style={{ fontSize: px(24) }}>
+        <p className={slide.footerResponse ? `${kicker} font-semibold` : ""} style={slide.footerResponse ? { fontSize: px(32) } : undefined}>
+          {slide.footerResponse ?? slide.reference}
+        </p>
+        <p className="tabular-nums shrink-0">
+          {slide.index + 1}/{totalSlides}
+        </p>
       </footer>
     </div>
   );

@@ -37,7 +37,7 @@ export default function WorshipProjectorDock({
     <nav
       aria-label="Thanh điều khiển máy chiếu"
       onClick={(e) => e.stopPropagation()}
-      className={`fixed inset-x-0 bottom-0 z-40 px-4 py-3 bg-[#090F1B]/95 border-t border-slate-800 text-slate-200 transition-opacity duration-200 ${
+      className={`fixed inset-x-0 bottom-0 z-40 px-4 py-3 bg-night/95 border-t border-slate-800 text-slate-200 transition-opacity duration-200 ${
         visible ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
     >
@@ -52,7 +52,7 @@ export default function WorshipProjectorDock({
                 onClick={() => onGoTo(anchor.index)}
                 className={`shrink-0 min-h-9 px-2.5 py-1 rounded text-xs font-semibold border cursor-pointer ${
                   active
-                    ? "bg-[#F5C451] text-[#0B1220] border-[#F5C451]"
+                    ? "bg-gold text-night border-gold"
                     : "bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-500"
                 }`}
               >
@@ -70,7 +70,7 @@ export default function WorshipProjectorDock({
             <button type="button" onClick={() => onGoTo(slideIdx - 1)} className="min-h-10 px-3.5 rounded bg-slate-800 hover:bg-slate-700 font-semibold cursor-pointer">
               &larr; Trước
             </button>
-            <button type="button" onClick={() => onGoTo(slideIdx + 1)} className="min-h-10 px-4 rounded bg-[#F5C451] text-[#0B1220] font-bold cursor-pointer">
+            <button type="button" onClick={() => onGoTo(slideIdx + 1)} className="min-h-10 px-4 rounded bg-gold text-night font-bold cursor-pointer">
               Tiếp &rarr;
             </button>
             <button

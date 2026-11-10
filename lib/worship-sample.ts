@@ -1,6 +1,8 @@
 import { buildDefaultMassSections } from "./worship-ordinary";
 import { WorshipSection, WorshipSectionKind } from "./worship-types";
 
+export const SAMPLE_WORSHIP_SLUG = "chua-nhat-20-thuong-nien-a";
+
 const SAMPLE_OVERRIDES: Partial<Record<WorshipSectionKind, Partial<WorshipSection>>> = {
   "ca-nhap-le": {
     reference: "Thánh Vịnh 121 · Hân Hoan Tiến Lên",
@@ -85,7 +87,7 @@ export function buildSampleSundayMass() {
     ...(SAMPLE_OVERRIDES[sec.kind] ?? {}),
   }));
   return {
-    slug: "chua-nhat-20-thuong-nien-a",
+    slug: SAMPLE_WORSHIP_SLUG,
     title: "Chúa Nhật XX Thường Niên — Năm A",
     dateLabel: "Bộ mẫu đầy đủ · HĐGMVN (Bản dịch CGKPV)",
     liturgicalColor: "green" as const,
