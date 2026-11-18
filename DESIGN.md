@@ -16,7 +16,7 @@ Seasons (`Mùa phụng vụ`): Xanh `#356444`, Trắng/Vàng `#F5C451`, Đỏ `#
 Inter 400–800 only, line-height 145% for UI. Reading: 22/36 default with A− / A / A+ (19, 22, 26px). Projector: kicker 32, leader 64, sung text 80, congregation 112/156, inside a 96px safe area.
 
 ## Geometry
-1px `rule` borders. Phones (< 768px): buttons 44px high, radius 8, padding 8/12; outline rows 44px. Tablet/desktop: buttons 52px, radius 12, padding 12/20; outline rows 52px. Cards radius 12, panels and remote cards 16. Desktop frames 1440 wide with 64px gutters; phone frames 430 wide with 24px gutters. The remote's next/previous buttons follow the compact frame (44px); board 00 still lists 88/64px and is out of date on that point.
+1px `rule` borders. Phones (< 768px): buttons 40px high, 14px text, radius 8, padding 8/12; outline rows 40px; bottom nav 64px. This is deliberately smaller than the compact frames' 44px (owner decision); the frame notes below keep the Figma values. Tablet/desktop: buttons 52px, radius 12, padding 12/20; outline rows 52px. Cards radius 12, panels and remote cards 16. Desktop frames 1440 wide with 64px gutters; phone frames 430 wide with 24px gutters. Board 00 still lists 88/64px remote buttons and is out of date on that point.
 
 ## Screens
 | Frame | Route | Notes |
