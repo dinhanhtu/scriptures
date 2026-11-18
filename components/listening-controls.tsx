@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Pause, Play, Square } from "lucide-react";
+import { OUTLINE_BUTTON, PRIMARY_BUTTON } from "../lib/button-styles";
 import { useVietnameseSpeech } from "../hooks/useVietnameseSpeech";
 
 interface ListeningControlsProps {
@@ -33,19 +34,19 @@ export default function ListeningControls({ text }: ListeningControlsProps) {
   };
 
   return (
-    <section aria-label="Giọng đọc" className="bg-sheet border-y border-rule px-5 py-4">
-      <div className="max-w-[720px] mx-auto flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-3">
+    <section aria-label="Giọng đọc" className="bg-sheet border-y border-rule px-5 py-3 md:py-4">
+      <div className="max-w-[720px] mx-auto flex flex-col gap-2 md:gap-3">
+        <div className="flex items-center justify-between gap-2">
           <p className="rubric-kicker" aria-live="polite">
             {STATUS_LABEL[status]}
           </p>
           <p className="text-xs leading-[1.45] text-muted">Giọng đọc trình duyệt</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex gap-2 md:gap-3">
           <button
             type="button"
             onClick={handlePrimary}
-            className="flex-1 inline-flex items-center justify-center gap-2 min-h-[52px] px-5 rounded-xl bg-marian text-marian-fg text-base font-semibold hover:bg-marian-hover transition-colors duration-150 cursor-pointer"
+            className={`${PRIMARY_BUTTON} flex-1`}
           >
             {status === "speaking" ? (
               <Pause aria-hidden="true" className="w-4 h-4" fill="currentColor" />
@@ -58,7 +59,7 @@ export default function ListeningControls({ text }: ListeningControlsProps) {
             type="button"
             onClick={stop}
             disabled={status === "idle"}
-            className="inline-flex items-center justify-center gap-2 min-h-[52px] px-5 rounded-xl bg-sheet border border-rule text-ink text-base font-semibold hover:border-marian disabled:opacity-50 disabled:hover:border-rule transition-colors duration-150 cursor-pointer disabled:cursor-default"
+            className={`${OUTLINE_BUTTON} disabled:opacity-50 disabled:hover:border-rule disabled:cursor-default`}
           >
             <Square aria-hidden="true" className="w-3.5 h-3.5" fill="currentColor" />
             Dừng

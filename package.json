@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "npx convex deploy --cmd 'next build'",
+    "designer:build": "next build",
     "start": "next start"
   },
   "dependencies": {

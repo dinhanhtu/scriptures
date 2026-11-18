@@ -32,12 +32,13 @@ export default function WorshipSectionEditor({ section, number, slideCount, onCh
   const id = (field: string) => `${section.kind}-${field}`;
 
   return (
-    <section aria-labelledby={id("title")} className="rounded-2xl bg-sheet border border-rule p-6 flex flex-col gap-5">
-      <div className="flex items-start justify-between gap-3">
-        <h2 id={id("title")} className="text-2xl font-semibold leading-[1.45] text-ink">
+    <section aria-labelledby={id("title")} className="rounded-xl bg-sheet border border-rule p-5 lg:p-6 flex flex-col gap-5">
+      <div className="flex flex-col items-start gap-2 sm:flex-row sm:justify-between sm:gap-3">
+        <h2 id={id("title")} className="text-[1.375rem] font-semibold leading-[1.45] text-ink">
           {String(number).padStart(2, "0")} / {section.label}
         </h2>
-        <label className="shrink-0 inline-flex items-center gap-1.5 min-h-11 px-2 rounded-lg text-sm font-semibold text-marian cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-marian">
+        {/* Negative margins keep the 44px hit area without pushing the 20px label off the Figma rhythm. */}
+        <label className="shrink-0 inline-flex items-center gap-1.5 min-h-11 -my-3 -mx-2 px-2 rounded-lg text-sm font-semibold text-marian cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-marian">
           <input
             type="checkbox"
             checked={section.enabled}
@@ -47,7 +48,7 @@ export default function WorshipSectionEditor({ section, number, slideCount, onCh
           <span
             aria-hidden="true"
             className={`inline-flex items-center justify-center w-4 h-4 rounded border ${
-              section.enabled ? "border-marian" : "border-rule"
+              section.enabled ? "border-transparent" : "border-rule"
             }`}
           >
             {section.enabled && <Check className="w-3 h-3" strokeWidth={3} />}
@@ -79,7 +80,7 @@ export default function WorshipSectionEditor({ section, number, slideCount, onCh
             aria-describedby={id("refrain-hint")}
             className={FIELD_INPUT}
           />
-          <p id={id("refrain-hint")} className="mt-1.5 text-sm text-muted">{refrain[1]}</p>
+          <p id={id("refrain-hint")} className="mt-2 text-sm leading-[1.45] text-muted">{refrain[1]}</p>
         </div>
       )}
 
@@ -87,14 +88,14 @@ export default function WorshipSectionEditor({ section, number, slideCount, onCh
         <label htmlFor={id("body")} className={FIELD_LABEL}>Nội dung</label>
         <textarea
           id={id("body")}
-          rows={7}
+          rows={5}
           value={section.body}
           onChange={(e) => onChange({ ...section, body: e.target.value })}
           placeholder="Nhập nội dung phần này…"
           aria-describedby={id("body-hint")}
-          className={`${FIELD_INPUT} py-3 leading-[1.6]`}
+          className={`${FIELD_INPUT} block min-h-40 p-4! rounded-xl!`}
         />
-        <p id={id("body-hint")} className="mt-1.5 text-sm leading-[1.45] text-muted">
+        <p id={id("body-hint")} className="mt-2 text-sm leading-[1.45] text-muted">
           Xuống dòng hai lần để tách slide. Dùng &ldquo;Lm:&rdquo; và &ldquo;Cđ:&rdquo; cho lời đối đáp.
           <br />
           {section.enabled ? `Phần này tạo ${slideCount} slide.` : "Phần này đang tắt, không chiếu."}
@@ -109,7 +110,7 @@ export default function WorshipSectionEditor({ section, number, slideCount, onCh
             rows={2}
             value={section.acclamation ?? ""}
             onChange={(e) => onChange({ ...section, acclamation: e.target.value })}
-            className={`${FIELD_INPUT} py-3 leading-[1.6]`}
+            className={`${FIELD_INPUT} block p-4! rounded-xl!`}
           />
         </div>
       )}

@@ -72,14 +72,14 @@ function WorshipRemoteControlPage() {
       <Head>
         <title>{`Điều khiển · ${set?.title ?? "Thánh Lễ"}`}</title>
       </Head>
-      <main className="max-w-md mx-auto min-h-dvh flex flex-col px-6 py-6">
+      <main className={`max-w-md mx-auto min-h-dvh flex flex-col px-6 pt-6 ${unlocked && set ? "pb-4" : "pb-6"}`}>
         {unlocked && set ? (
-          <header className="flex items-start justify-between gap-4">
-            <div>
+          <header>
+            <div className="flex items-center justify-between gap-3">
               <p className="text-xs font-bold uppercase leading-[1.45] text-gold">Điều khiển</p>
-              <h1 className="mt-3 text-xl font-semibold leading-[1.45]">{set.title}</h1>
+              <p className="shrink-0 whitespace-nowrap text-xs font-medium leading-[1.45] text-night-muted">Đã kết nối</p>
             </div>
-            <p className="shrink-0 whitespace-nowrap text-xs leading-[1.45] text-night-muted">Đã kết nối</p>
+            <h1 className="mt-3 text-[1.375rem] font-semibold leading-[1.45]">{set.title}</h1>
           </header>
         ) : (
           <header className="flex items-center justify-between gap-4">

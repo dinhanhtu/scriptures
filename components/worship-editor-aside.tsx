@@ -20,12 +20,12 @@ export default function WorshipEditorAside({ previewSlide, totalSlides, pin, isE
         <div
           role="img"
           aria-label={previewSlide ? `Slide đầu của ${previewSlide.sectionLabel}` : "Phần này chưa có slide"}
-          className="mt-4 aspect-video rounded-xl bg-night text-night-text p-6 flex flex-col justify-center overflow-hidden"
+          className="mt-6 aspect-video rounded-xl bg-night text-night-text p-6 flex flex-col justify-center overflow-hidden"
         >
           {previewSlide ? (
             <>
-              <p className="text-xs font-bold uppercase leading-[1.45] text-gold">{previewSlide.sectionLabel}</p>
-              <p className="mt-4 text-2xl font-semibold leading-[1.5] line-clamp-3">{previewText}</p>
+              <p className="text-xs font-semibold uppercase leading-[1.45] text-gold">{previewSlide.sectionLabel}</p>
+              <p className="mt-6 text-2xl font-semibold leading-[1.5] line-clamp-3">{previewText}</p>
             </>
           ) : (
             <p className="text-sm text-night-muted">Phần này đang tắt, không có slide.</p>
@@ -42,13 +42,13 @@ export default function WorshipEditorAside({ previewSlide, totalSlides, pin, isE
         </p>
       </div>
 
-      <div className="rounded-2xl bg-sunken/70 border border-rule p-6">
+      <div className="rounded-xl bg-sunken border border-rule p-6">
         <p className="text-lg font-semibold leading-[1.45] text-ink">Điều khiển bằng điện thoại</p>
-        <p className="mt-3 text-sm leading-[1.45] text-muted">Mở trang điều khiển và nhập mã PIN của bộ lễ.</p>
-        <p className="mt-4 text-[2.5rem] font-bold leading-[1.2] tracking-[0.2em] tabular-nums text-marian" aria-live="polite">
+        <p className="mt-4 text-sm leading-[1.45] text-muted">Mở trang điều khiển và nhập mã PIN của bộ lễ.</p>
+        <p className="mt-4 text-[2rem] font-bold leading-[1.45] tracking-[0.28em] tabular-nums text-marian" aria-live="polite">
           {pin || "····"}
         </p>
-        <p className="mt-3 text-xs text-muted">
+        <p className="mt-4 text-xs leading-[1.45] text-muted">
           {pin ? "Mã PIN đang nhập" : isEditing ? "Nhập mã PIN hiện tại để lưu" : "Chưa đặt mã PIN"}
         </p>
       </div>

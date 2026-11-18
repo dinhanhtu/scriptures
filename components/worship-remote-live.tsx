@@ -21,7 +21,7 @@ interface WorshipRemoteLiveProps {
 }
 
 const TOOL_BUTTON =
-  "min-h-[52px] px-4 rounded-xl border border-night-muted/60 text-sm font-semibold text-night-text cursor-pointer hover:border-night-text";
+  "min-h-11 px-4 rounded-lg border border-night-muted/60 text-sm font-semibold text-night-text cursor-pointer hover:border-night-text";
 
 export default function WorshipRemoteLive(props: WorshipRemoteLiveProps) {
   const { slides, anchors, activeIdx, blanked, theme, sectionNumber, onCommand } = props;
@@ -31,17 +31,17 @@ export default function WorshipRemoteLive(props: WorshipRemoteLiveProps) {
     slide.sectionKind === "cover" ? "Mở đầu" : `${sectionNumber(slide)} / ${slide.sectionLabel}`;
 
   return (
-    <div className="flex-1 flex flex-col gap-6 pt-8">
+    <div className="flex-1 flex flex-col gap-6 pt-12">
       <section aria-live="polite" className="rounded-2xl border border-gold p-6">
         <p className="text-xs font-bold uppercase leading-[1.45] text-gold">{blanked ? "Đang tắt chữ" : "Đang chiếu"}</p>
         {current && (
           <>
-            <p className="mt-4 text-base leading-[1.45] text-night-muted">{heading(current)}</p>
-            <p className="mt-4 text-[2rem] font-bold leading-[1.45] line-clamp-4">
+            <p className="mt-5 text-base font-medium leading-[1.45] text-night-muted">{heading(current)}</p>
+            <p className="mt-5 text-[2rem] font-semibold leading-normal line-clamp-4">
               {current.lines.map((line) => line.text).join(" ")}
             </p>
             {(current.badge || current.reference) && (
-              <p className="mt-4 text-sm leading-[1.45] text-night-muted">{current.badge ?? current.reference}</p>
+              <p className="mt-5 text-sm leading-[1.45] text-night-muted">{current.badge ?? current.reference}</p>
             )}
           </>
         )}
@@ -49,7 +49,7 @@ export default function WorshipRemoteLive(props: WorshipRemoteLiveProps) {
 
       <section className="rounded-2xl border border-night-muted/70 p-5">
         <p className="text-xs font-bold uppercase leading-[1.45] text-night-muted">Tiếp theo</p>
-        <p className="mt-1 text-xl font-semibold leading-[1.45]">
+        <p className="mt-2 text-xl font-semibold leading-[1.45]">
           {next ? heading(next) : "Đã đến slide cuối"}
           {next?.badge && <span className="text-base font-normal text-night-muted"> · {next.badge}</span>}
         </p>
@@ -91,7 +91,7 @@ export default function WorshipRemoteLive(props: WorshipRemoteLiveProps) {
         </div>
       </details>
 
-      <div className="mt-auto flex flex-col gap-3">
+      <div className="mt-auto flex flex-col gap-2 pt-4">
         {props.error && (
           <p role="alert" className="text-sm font-semibold text-gold">
             {props.error}
@@ -101,7 +101,7 @@ export default function WorshipRemoteLive(props: WorshipRemoteLiveProps) {
           type="button"
           disabled={activeIdx >= slides.length - 1}
           onClick={() => onCommand({ activeSlide: activeIdx + 1, blanked: false })}
-          className={`${GOLD_BUTTON} min-h-[88px]! rounded-2xl! text-lg! disabled:opacity-40`}
+          className={`${GOLD_BUTTON} disabled:opacity-40`}
         >
           Trang tiếp <span aria-hidden="true">&rarr;</span>
         </button>
@@ -109,7 +109,7 @@ export default function WorshipRemoteLive(props: WorshipRemoteLiveProps) {
           type="button"
           disabled={activeIdx <= 0}
           onClick={() => onCommand({ activeSlide: activeIdx - 1, blanked: false })}
-          className={`${NIGHT_OUTLINE_BUTTON} min-h-16! rounded-2xl! text-lg! disabled:opacity-40`}
+          className={`${NIGHT_OUTLINE_BUTTON} disabled:opacity-40`}
         >
           <span aria-hidden="true">&larr;</span> Trang trước
         </button>

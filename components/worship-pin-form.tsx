@@ -19,7 +19,7 @@ export default function WorshipPinForm({ pin, error, checking, isSample, onPin, 
         e.preventDefault();
         onSubmit();
       }}
-      className="flex-1 flex flex-col justify-center py-10"
+      className="flex-1 flex flex-col justify-center pt-12"
     >
       <h1 className="text-[2rem] font-bold leading-[1.45]">
         Kết nối
@@ -30,7 +30,7 @@ export default function WorshipPinForm({ pin, error, checking, isSample, onPin, 
         Nhập mã PIN đã đặt trong bộ lễ để điều khiển từ điện thoại.
       </p>
 
-      <label htmlFor="remote-pin" className="mt-10 text-xs font-bold uppercase leading-[1.45] text-gold">
+      <label htmlFor="remote-pin" className="mt-8 text-xs font-bold uppercase leading-[1.45] text-gold">
         Mã PIN bộ lễ
       </label>
       <div className="group relative mt-3">
@@ -49,7 +49,7 @@ export default function WorshipPinForm({ pin, error, checking, isSample, onPin, 
           {Array.from({ length: boxCount }, (_, i) => (
             <span
               key={i}
-              className={`flex items-center justify-center h-20 rounded-2xl border text-[2rem] font-semibold tabular-nums ${
+              className={`flex items-center justify-center h-16 rounded-2xl border text-[2rem] font-semibold tabular-nums ${
                 i === activeBox ? "border-night-muted group-has-[:focus-visible]:border-gold group-has-[:focus-visible]:border-2" : "border-night-muted/70"
               }`}
             >

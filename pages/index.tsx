@@ -59,13 +59,13 @@ export default function Home() {
               Hằng Cứu Giúp
             </h2>
             <p className="text-base leading-[1.45] text-muted">Chọn một trong chín ngày để đọc.</p>
-            <ol className="grid grid-cols-3 gap-3">
+            <ol className="grid grid-cols-3 gap-x-3 gap-y-4">
               {novenaDays.map((item, idx) => (
                 <li key={item.slug}>
                   <Link
                     href={`/scriptures/${item.slug}`}
                     aria-label={`Ngày ${ROMAN_DAYS[idx] ?? idx + 1}: ${item.topic}`}
-                    className="flex items-center justify-center h-[76px] rounded-xl bg-sheet border border-rule text-2xl font-semibold text-marian hover:border-marian hover:bg-rubric-tint/40 transition-colors duration-150"
+                    className="flex items-center justify-center h-14 md:h-[76px] rounded-xl bg-sheet border border-rule text-2xl font-semibold text-marian hover:border-marian hover:bg-rubric-tint/40 transition-colors duration-150"
                   >
                     {ROMAN_DAYS[idx] ?? idx + 1}
                   </Link>

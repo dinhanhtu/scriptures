@@ -32,7 +32,7 @@ export default function WorshipSlideCanvas({
 
   if (blanked) {
     return (
-      <div className={`w-full h-full ${isDark ? "bg-[#050811]" : "bg-paper"}`} aria-label="Màn hình đang tạm tắt chữ" />
+      <div className={`w-full h-full ${isDark ? "bg-night" : "bg-paper"}`} aria-label="Màn hình đang tạm tắt chữ" />
     );
   }
 

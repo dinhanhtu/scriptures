@@ -1,6 +1,6 @@
 # DESIGN.md
 
-Source of truth: `docs/input/design/scriptures.fig` (frames 00–07). Reference exports live in `.figlens/exports/` (git-ignored).
+Source of truth: `Scriptures.fig` (desktop frames 00, 03–05 plus six compact-mobile frames). The committed `docs/input/design/scriptures.fig` holds identical desktop frames but the superseded phone frames 01, 02, 06, 07. Reference exports live in `.figlens/exports/` (git-ignored).
 
 ## Design Read
 > A printed Vietnamese prayer book on cream paper: light surfaces for reading, a dark night surface for projecting and remote control. Signature moment: the 1920×1080 projector slide with 112px congregation text.
@@ -16,18 +16,18 @@ Seasons (`Mùa phụng vụ`): Xanh `#356444`, Trắng/Vàng `#F5C451`, Đỏ `#
 Inter 400–800 only, line-height 145% for UI. Reading: 22/36 default with A− / A / A+ (19, 22, 26px). Projector: kicker 32, leader 64, sung text 80, congregation 112/156, inside a 96px safe area.
 
 ## Geometry
-1px `rule` borders, radius 8 (rows), 12 (buttons, cards), 16 (panels, remote). Touch targets ≥ 52px; remote "Trang tiếp" 88px, "Trang trước" 64px. Desktop frames 1440 wide with 64px gutters; phone frames 430 wide with 24px gutters.
+1px `rule` borders. Phones (< 768px): buttons 44px high, radius 8, padding 8/12; outline rows 44px. Tablet/desktop: buttons 52px, radius 12, padding 12/20; outline rows 52px. Cards radius 12, panels and remote cards 16. Desktop frames 1440 wide with 64px gutters; phone frames 430 wide with 24px gutters. The remote's next/previous buttons follow the compact frame (44px); board 00 still lists 88/64px and is out of date on that point.
 
 ## Screens
 | Frame | Route | Notes |
 |---|---|---|
-| 01 Sách kinh / Điện thoại | `/` | Header (Sách Kinh + section kicker), 3×3 Roman-numeral novena grid, 4 mystery rows, fixed bottom nav (Sách kinh / Thánh Lễ). Desktop: two columns. |
-| 02 Kinh Mân Côi / Đang nghe | `/scriptures/[slug]` | Back tile + book name, kicker, title, lead, A−/A/A+ segmented control, prose, sticky listening panel (Nghe kinh / Tạm dừng / Dừng), Mầu nhiệm / Tiếp nav. |
-| 03 Thánh Lễ / Danh sách | `/worship` | Hero + "Soạn bộ lễ mới", set card (season dot, demo label for the sample), "Một bộ lễ, ba màn hình" aside, four Mass parts. |
-| 04 Thánh Lễ / Soạn lễ | `/worship/editor` | Breadcrumb header with save, 15-part outline, Mass info card (season radios, PIN), one selected section editor, projector preview + PIN aside. |
-| 05 Máy chiếu / 16:9 | `/worship/[slug]/present` | Night slide: kicker top-left, badge top-right, centred congregation text, reference / response bottom-left, slide count bottom-right. Auto-hiding dock. |
-| 06 Điều khiển / Nhập PIN | `/worship/[slug]/control` | Night PIN boxes, gold connect button. |
-| 07 Điều khiển / Trực tiếp | `/worship/[slug]/control` | Gold-bordered "Đang chiếu" card, "Tiếp theo" card, collapsible extra controls, large next/previous buttons. |
+| Sách kinh · Compact mobile (16:109) | `/` | 82px header (Sách Kinh + kicker), 3×3 novena grid of 56px cells (row gap 16, column gap 12), 4 mystery rows 84px, fixed 68px bottom nav with two 44px buttons. Desktop: two columns. |
+| Kinh Mân Côi · Compact mobile (14:122) | `/scriptures/[slug]` | 68px header with 44px back tile, kicker, title, lead, 160×52 A−/A/A+ control, prose 22/36, 94px listening panel (Nghe kinh / Tạm dừng / Dừng), 68px nav with edge-aligned Mầu nhiệm / Tiếp. |
+| 03 Thánh Lễ / Danh sách + Mobile (16:110) | `/worship` | Phone: 68px header with inline Sách kinh / Thánh Lễ links, no bottom nav. Hero + full-width "Soạn bộ lễ mới", "Bản minh họa" beside the list heading, set card, "Một bộ lễ, ba màn hình" panel, four Mass parts in a 2×2 grid. |
+| 04 Thánh Lễ / Soạn lễ + Mobile (16:111) | `/worship/editor` | Desktop: breadcrumb header with save, outline · info + section editor · preview aside. Phone: breadcrumb stacked under the logo; order info → 15-part outline → section editor → preview; sticky 76px save bar. |
+| 05 Máy chiếu / 16:9 | `/worship/[slug]/present` | Night slide: kicker top-left, badge top-right, centred congregation text, reference / response bottom-left, slide count bottom-right. Auto-hiding dock. Blanked state uses plain `night`. |
+| Điều khiển / Nhập PIN · Compact mobile (16:112) | `/worship/[slug]/control` | Night, 80px header, centred heading, four 64px PIN boxes, 44px gold connect button. |
+| Điều khiển / Trực tiếp · Compact mobile (16:113) | `/worship/[slug]/control` | Status row + title header, gold-bordered "Đang chiếu" card, "Tiếp theo" card, collapsible extra controls, 44px next/previous pinned to the bottom. |
 
 ## Motion
 150ms colour/border transitions only; Lottie praying hands on loading and 404, static under `prefers-reduced-motion`.

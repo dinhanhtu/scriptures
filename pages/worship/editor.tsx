@@ -88,6 +88,12 @@ function WorshipEditorPage() {
     }
   };
 
+  const saveButton = (
+    <button type="submit" form={FORM_ID} disabled={saving} className={`${PRIMARY_BUTTON} w-full`}>
+      {saving ? "Đang lưu…" : "Lưu & mở màn hình chiếu"} <span aria-hidden="true">&rarr;</span>
+    </button>
+  );
+
   return (
     <div className="min-h-screen bg-paper text-ink">
       <Head>
@@ -95,17 +101,15 @@ function WorshipEditorPage() {
       </Head>
 
       <header className="sticky top-0 z-30 bg-sheet">
-        <nav aria-label="Điều hướng soạn lễ" className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4 px-6 md:px-8 py-4 md:py-6">
-          <div className="flex items-center gap-6">
+        <nav aria-label="Điều hướng soạn lễ" className="max-w-[1440px] mx-auto flex flex-col items-start gap-2 px-6 py-4 md:flex-row md:items-center md:justify-between md:gap-6 md:px-8 md:py-6">
+          <div className="flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-6">
             <Link href="/" className="text-[1.375rem] font-bold leading-[1.45] text-marian">Sách Kinh</Link>
-            <ol className="hidden sm:flex items-center gap-2 text-sm text-muted">
+            <ol className="flex items-center gap-2 text-sm font-medium leading-[1.45] text-muted">
               <li><span aria-hidden="true">/ </span><Link href="/worship" className="hover:text-ink">Thánh Lễ</Link></li>
               <li aria-current="page"><span aria-hidden="true">/ </span>{editSlug ? "Biên soạn bộ lễ" : "Soạn bộ lễ"}</li>
             </ol>
           </div>
-          <button type="submit" form={FORM_ID} disabled={saving} className={PRIMARY_BUTTON}>
-            {saving ? "Đang lưu…" : "Lưu & mở màn hình chiếu"} <span aria-hidden="true">&rarr;</span>
-          </button>
+          <div className="hidden md:block">{saveButton}</div>
         </nav>
       </header>
 
@@ -124,14 +128,18 @@ function WorshipEditorPage() {
           onSubmit={handleSubmit}
           className="mt-6 grid grid-cols-1 lg:grid-cols-[288px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_416px] gap-6 items-start"
         >
-          <WorshipEditorOutline
-            sections={sections}
-            selectedKind={selected?.kind ?? selectedKind}
-            onSelect={setSelectedKind}
-            onPreset={handlePreset}
-          />
+          <div className="order-2 lg:order-none">
+            <WorshipEditorOutline
+              sections={sections}
+              selectedKind={selected?.kind ?? selectedKind}
+              onSelect={setSelectedKind}
+              onPreset={handlePreset}
+            />
+          </div>
 
-          <div className="flex flex-col gap-6 min-w-0">
+          {/* Phones stack info → outline → section (Figma mobile); `contents` lets the grid reorder them. */}
+          <div className="contents lg:flex lg:flex-col lg:gap-6 lg:min-w-0">
+            <div className="order-1 lg:order-none min-w-0">
             <WorshipInfoCard
               title={title}
               dateLabel={dateLabel}
@@ -144,7 +152,9 @@ function WorshipEditorPage() {
               onColor={setLiturgicalColor}
               onPin={setPin}
             />
+            </div>
             {selected && (
+              <div className="order-3 lg:order-none min-w-0">
               <WorshipSectionEditor
                 key={selected.kind}
                 section={selected}
@@ -152,10 +162,11 @@ function WorshipEditorPage() {
                 slideCount={selectedSlides.length}
                 onChange={(updated) => setSections((prev) => prev.map((p) => (p.kind === updated.kind ? updated : p)))}
               />
+              </div>
             )}
           </div>
 
-          <div className="lg:col-start-2 xl:col-start-auto">
+          <div className="order-4 lg:order-none lg:col-start-2 xl:col-start-auto">
             <WorshipEditorAside
               previewSlide={selectedSlides[0]}
               totalSlides={compiled.length}
@@ -165,6 +176,8 @@ function WorshipEditorPage() {
           </div>
         </form>
       </main>
+
+      <div className="md:hidden sticky bottom-0 z-30 bg-sheet px-6 py-4">{saveButton}</div>
     </div>
   );
 }

@@ -82,12 +82,12 @@ function ScripturePage() {
         <title>{`${scripture.topic} · ${bookLabel} | Sách Kinh`}</title>
       </Head>
 
-      <header className="sticky top-0 z-30 bg-sheet px-5 py-4">
+      <header className="sticky top-0 z-30 bg-sheet px-5 py-3 md:py-4">
         <div className="max-w-[720px] mx-auto flex items-center gap-3">
           <Link
             href={listHref}
             aria-label={`Về mục lục ${bookLabel}`}
-            className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-sheet border border-rule text-ink text-lg hover:border-marian transition-colors duration-150"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-lg md:w-14 md:h-14 md:rounded-xl bg-sheet border border-rule text-ink text-lg hover:border-marian transition-colors duration-150"
           >
             <span aria-hidden="true">&larr;</span>
           </Link>
@@ -98,12 +98,12 @@ function ScripturePage() {
       <main id="main-content" className="flex-1 w-full max-w-[720px] mx-auto px-6 pt-6 pb-10">
         <p className="rubric-kicker">{kicker}</p>
         <h1 className="mt-2 text-[2rem] font-bold leading-[1.45] text-ink">{scripture.topic}</h1>
-        {lead && <p className="mt-2 text-lg leading-[1.45] text-muted max-w-[34ch]">{lead}</p>}
+        {lead && <p className="mt-2 text-lg font-medium leading-[1.45] text-muted max-w-[34ch]">{lead}</p>}
 
         <div
           role="group"
           aria-label="Cỡ chữ bài kinh"
-          className="mt-6 mb-8 grid grid-cols-3 gap-1 p-1 rounded-xl bg-sunken/60 border border-rule/60"
+          className="my-6 flex w-fit gap-1 p-1 rounded-xl bg-sunken"
         >
           {FONT_SCALE_OPTIONS.map(([key, label, name]) => (
             <button
@@ -112,7 +112,7 @@ function ScripturePage() {
               aria-label={name}
               aria-pressed={fontScale === key}
               onClick={() => updateFontScale(key)}
-              className={`min-h-[52px] rounded-lg text-base font-semibold border transition-colors duration-150 cursor-pointer ${
+              className={`w-12 h-11 rounded-lg md:w-16 md:h-[52px] text-base font-semibold border transition-colors duration-150 cursor-pointer ${
                 fontScale === key
                   ? "bg-marian text-marian-fg border-marian"
                   : "bg-sheet text-ink border-rule hover:border-marian"
@@ -132,15 +132,15 @@ function ScripturePage() {
 
       <div className="sticky bottom-0 z-30">
         <ListeningControls text={`${bookLabel}, ${scripture.topic}. ${stripHtmlForSpeech(scripture.content)}`} />
-        <nav aria-label="Chuyển bài" className="bg-paper px-5 py-4">
-          <div className="max-w-[720px] mx-auto grid grid-cols-2 gap-3">
-            <Link href={listHref} className={OUTLINE_BUTTON}>
+        <nav aria-label="Chuyển bài" className="bg-paper px-5 py-3 md:py-4">
+          <div className="max-w-[720px] mx-auto flex items-center justify-between gap-2">
+            <Link href={listHref} className={`${OUTLINE_BUTTON} px-4! md:px-5!`}>
               <span aria-hidden="true">&larr;</span> {isRosary ? "Mầu nhiệm" : "Chín ngày"}
             </Link>
             <Link
               href={`/scriptures/${scripture.next}`}
               aria-label={nextEntry ? `Tiếp: ${nextEntry.topic}` : "Bài tiếp theo"}
-              className={OUTLINE_BUTTON}
+              className={`${OUTLINE_BUTTON} px-4! md:px-5!`}
             >
               Tiếp <span aria-hidden="true">&rarr;</span>
             </Link>

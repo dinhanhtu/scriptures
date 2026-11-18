@@ -6,8 +6,13 @@ const NAV_ITEMS = [
   { href: "/worship", label: "Thánh Lễ", match: (path: string) => path.startsWith("/worship") },
 ] as const;
 
+// Phone frames differ per route: the library keeps a bottom bar, Thánh Lễ puts links in the header.
+export function usesBottomNav(pathname: string) {
+  return !pathname.startsWith("/worship");
+}
+
 function navItemClass(active: boolean, block: boolean) {
-  const base = `inline-flex items-center justify-center min-h-[52px] px-5 rounded-xl text-base transition-colors duration-150 ${
+  const base = `inline-flex items-center justify-center min-h-11 px-3 rounded-lg md:min-h-[52px] md:px-5 md:rounded-xl text-base transition-colors duration-150 ${
     block ? "flex-1 font-semibold" : "font-medium"
   }`;
   if (active) return `${base} bg-rubric-tint border border-rubric text-rubric font-semibold`;
@@ -18,14 +23,16 @@ function navItemClass(active: boolean, block: boolean) {
 
 function Navbar() {
   const { pathname } = useRouter();
-  const sectionLabel = pathname.startsWith("/worship") ? "Thánh Lễ" : "Cầu nguyện";
+  const bottomNav = usesBottomNav(pathname);
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-sheet border-b border-rule md:border-transparent">
+      <header className={`sticky top-0 z-40 bg-sheet md:border-transparent ${bottomNav ? "border-b border-rule" : ""}`}>
         <nav
           aria-label="Điều hướng chính"
-          className="max-w-[1440px] mx-auto flex items-center justify-between gap-4 p-6 md:px-12"
+          className={`max-w-[1440px] mx-auto flex items-center justify-between gap-3 md:gap-4 md:p-6 md:px-12 ${
+            bottomNav ? "p-6" : "px-6 py-3"
+          }`}
         >
           <Link
             href="/"
@@ -33,8 +40,8 @@ function Navbar() {
           >
             Sách Kinh
           </Link>
-          <span className="md:hidden rubric-kicker font-semibold">{sectionLabel}</span>
-          <div className="hidden md:flex items-center gap-2">
+          {bottomNav && <span className="md:hidden rubric-kicker font-semibold">Cầu nguyện</span>}
+          <div className={`${bottomNav ? "hidden md:flex" : "flex"} items-center md:gap-2`}>
             {NAV_ITEMS.map((item) => {
               const active = item.match(pathname);
               return (
@@ -52,24 +59,26 @@ function Navbar() {
         </nav>
       </header>
 
-      <nav
-        aria-label="Điều hướng nhanh"
-        className="md:hidden fixed inset-x-0 bottom-0 z-40 flex gap-3 p-3 bg-sheet border-t border-rule"
-      >
-        {NAV_ITEMS.map((item) => {
-          const active = item.match(pathname);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active ? "page" : undefined}
-              className={navItemClass(active, true)}
-            >
-              {item.label}
-            </Link>
-          );
-        })}
-      </nav>
+      {bottomNav && (
+        <nav
+          aria-label="Điều hướng nhanh"
+          className="md:hidden fixed inset-x-0 bottom-0 z-40 flex gap-2 p-3 bg-sheet"
+        >
+          {NAV_ITEMS.map((item) => {
+            const active = item.match(pathname);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={navItemClass(active, true)}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+      )}
     </>
   );
 }
