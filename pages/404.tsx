@@ -22,13 +22,13 @@ export default function Custom404() {
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 bg-marian text-marian-fg text-sm font-medium rounded-md hover:bg-marian-hover transition-colors duration-150"
+            className="inline-flex items-center gap-2 min-h-10 px-5 py-2 bg-marian text-marian-fg text-sm font-medium rounded-md hover:bg-marian-hover transition-colors duration-150"
           >
             <span>Về mục lục Sách Kinh</span>
           </Link>
           <Link
             href="/#kinh-man-coi"
-            className="inline-flex items-center min-h-11 px-4 py-2.5 border border-rule bg-paper text-ink text-sm font-medium rounded-md hover:border-marian transition-colors duration-150"
+            className="inline-flex items-center min-h-10 px-4 py-2 border border-rule bg-paper text-ink text-sm font-medium rounded-md hover:border-marian transition-colors duration-150"
           >
             Kinh Mân Côi
           </Link>

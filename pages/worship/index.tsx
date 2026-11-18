@@ -101,7 +101,7 @@ export default function WorshipHubPage() {
                     </Link>
                     <Link
                       href={`/worship/${item.slug}/control`}
-                      className="inline-flex items-center min-h-11 md:min-h-[52px] px-2 text-base font-medium text-marian underline-offset-4 hover:underline"
+                      className="inline-flex items-center min-h-10 md:min-h-[52px] px-2 text-sm md:text-base font-medium text-marian underline-offset-4 hover:underline"
                     >
                       Điều khiển từ điện thoại
                     </Link>

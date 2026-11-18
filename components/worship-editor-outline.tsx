@@ -30,7 +30,7 @@ export default function WorshipEditorOutline({ sections, selectedKind, onSelect,
                 type="button"
                 aria-current={active ? "step" : undefined}
                 onClick={() => onSelect(sec.kind)}
-                className={`w-full min-h-11 lg:min-h-[52px] flex items-center gap-3 px-3 rounded-lg border text-left text-sm font-medium leading-[1.3] transition-colors duration-150 cursor-pointer ${
+                className={`w-full min-h-10 lg:min-h-[52px] flex items-center gap-3 px-3 rounded-lg border text-left text-sm font-medium leading-[1.3] transition-colors duration-150 cursor-pointer ${
                   active
                     ? "bg-rubric-tint border-rubric text-ink"
                     : "border-transparent text-ink hover:bg-sunken/50"
@@ -52,7 +52,7 @@ export default function WorshipEditorOutline({ sections, selectedKind, onSelect,
               key={preset}
               type="button"
               onClick={() => onPreset(preset)}
-              className="min-h-11 px-3 rounded-lg border border-rule bg-sheet text-sm font-medium text-ink hover:border-marian cursor-pointer"
+              className="min-h-10 px-3 rounded-lg border border-rule bg-sheet text-sm font-medium text-ink hover:border-marian cursor-pointer"
             >
               {label}
             </button>

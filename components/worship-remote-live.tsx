@@ -21,7 +21,7 @@ interface WorshipRemoteLiveProps {
 }
 
 const TOOL_BUTTON =
-  "min-h-11 px-4 rounded-lg border border-night-muted/60 text-sm font-semibold text-night-text cursor-pointer hover:border-night-text";
+  "min-h-10 px-4 rounded-lg border border-night-muted/60 text-sm font-semibold text-night-text cursor-pointer hover:border-night-text";
 
 export default function WorshipRemoteLive(props: WorshipRemoteLiveProps) {
   const { slides, anchors, activeIdx, blanked, theme, sectionNumber, onCommand } = props;
@@ -56,7 +56,7 @@ export default function WorshipRemoteLive(props: WorshipRemoteLiveProps) {
       </section>
 
       <details className="group">
-        <summary className="inline-flex items-center min-h-11 text-sm font-semibold text-night-muted cursor-pointer hover:text-night-text">
+        <summary className="inline-flex items-center min-h-10 text-sm font-semibold text-night-muted cursor-pointer hover:text-night-text">
           Thêm điều khiển
         </summary>
         <div className="mt-3 flex flex-col gap-3">
@@ -79,13 +79,13 @@ export default function WorshipRemoteLive(props: WorshipRemoteLiveProps) {
                 type="button"
                 aria-current={current?.sectionKind === anchor.sectionKind ? "step" : undefined}
                 onClick={() => onCommand({ activeSlide: anchor.index, blanked: false })}
-                className="min-h-11 px-3 rounded-lg border border-night-muted/50 text-xs font-semibold aria-[current=step]:border-gold aria-[current=step]:text-gold cursor-pointer"
+                className="min-h-10 px-3 rounded-lg border border-night-muted/50 text-xs font-semibold aria-[current=step]:border-gold aria-[current=step]:text-gold cursor-pointer"
               >
                 {anchor.sectionKind === "cover" ? "Mở đầu" : anchor.sectionLabel}
               </button>
             ))}
           </div>
-          <Link href={`/worship/${props.slug}/present`} target="_blank" className="inline-flex items-center min-h-11 text-sm font-semibold text-gold">
+          <Link href={`/worship/${props.slug}/present`} target="_blank" className="inline-flex items-center min-h-10 text-sm font-semibold text-gold">
             Mở màn hình chiếu trên thiết bị này <span aria-hidden="true">&nbsp;&#8599;</span>
           </Link>
         </div>

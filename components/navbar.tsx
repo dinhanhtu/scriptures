@@ -12,7 +12,7 @@ export function usesBottomNav(pathname: string) {
 }
 
 function navItemClass(active: boolean, block: boolean) {
-  const base = `inline-flex items-center justify-center min-h-11 px-3 rounded-lg md:min-h-[52px] md:px-5 md:rounded-xl text-base transition-colors duration-150 ${
+  const base = `inline-flex items-center justify-center min-h-10 px-3 rounded-lg text-sm md:min-h-[52px] md:px-5 md:rounded-xl md:text-base transition-colors duration-150 ${
     block ? "flex-1 font-semibold" : "font-medium"
   }`;
   if (active) return `${base} bg-rubric-tint border border-rubric text-rubric font-semibold`;

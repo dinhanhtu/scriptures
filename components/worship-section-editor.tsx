@@ -37,8 +37,8 @@ export default function WorshipSectionEditor({ section, number, slideCount, onCh
         <h2 id={id("title")} className="text-[1.375rem] font-semibold leading-[1.45] text-ink">
           {String(number).padStart(2, "0")} / {section.label}
         </h2>
-        {/* Negative margins keep the 44px hit area without pushing the 20px label off the Figma rhythm. */}
-        <label className="shrink-0 inline-flex items-center gap-1.5 min-h-11 -my-3 -mx-2 px-2 rounded-lg text-sm font-semibold text-marian cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-marian">
+        {/* Negative margins keep the 40px hit area without pushing the 20px label off the Figma rhythm. */}
+        <label className="shrink-0 inline-flex items-center gap-1.5 min-h-10 -my-2.5 -mx-2 px-2 rounded-lg text-sm font-semibold text-marian cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-marian">
           <input
             type="checkbox"
             checked={section.enabled}

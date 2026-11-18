@@ -87,7 +87,7 @@ function ScripturePage() {
           <Link
             href={listHref}
             aria-label={`Về mục lục ${bookLabel}`}
-            className="inline-flex items-center justify-center w-11 h-11 rounded-lg md:w-14 md:h-14 md:rounded-xl bg-sheet border border-rule text-ink text-lg hover:border-marian transition-colors duration-150"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-lg md:w-14 md:h-14 md:rounded-xl bg-sheet border border-rule text-ink text-base md:text-lg hover:border-marian transition-colors duration-150"
           >
             <span aria-hidden="true">&larr;</span>
           </Link>
@@ -112,7 +112,7 @@ function ScripturePage() {
               aria-label={name}
               aria-pressed={fontScale === key}
               onClick={() => updateFontScale(key)}
-              className={`w-12 h-11 rounded-lg md:w-16 md:h-[52px] text-base font-semibold border transition-colors duration-150 cursor-pointer ${
+              className={`w-11 h-10 rounded-lg md:w-16 md:h-[52px] text-sm md:text-base font-semibold border transition-colors duration-150 cursor-pointer ${
                 fontScale === key
                   ? "bg-marian text-marian-fg border-marian"
                   : "bg-sheet text-ink border-rule hover:border-marian"
