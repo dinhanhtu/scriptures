@@ -8,6 +8,7 @@ import ListeningControls from "../../components/listening-controls";
 import PrayerAnimation from "../../components/prayer-animation";
 import { stripHtmlForSpeech } from "../../lib/speech";
 import { OUTLINE_BUTTON } from "../../lib/button-styles";
+import { useReadingPosition } from "../../hooks/useReadingPosition";
 import { formatPrayerHtml, getRosaryMeta, ROMAN_DAYS, splitLeadParagraph } from "../../lib/liturgy";
 
 type FontScale = "sm" | "md" | "lg";
@@ -39,6 +40,7 @@ function ScripturePage() {
   const currentSlug = typeof slug === "object" && slug !== null ? slug[0] : null;
   const scripture = useQuery(api.scriptures.getBySlug, currentSlug ? { slug: currentSlug } : "skip");
   const allScripture = useQuery(api.scriptures.getAll);
+  useReadingPosition(currentSlug, Boolean(scripture));
 
   if (scripture === undefined) {
     return (

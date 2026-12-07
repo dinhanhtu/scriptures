@@ -28,6 +28,8 @@ public final class MainActivity extends Activity {
     private static final String HOME = "https://" + HOST + "/";
     // The live remote and the projector are drawn on night; every other page on paper.
     private static final Pattern NIGHT_PAGE = Pattern.compile("^/worship/[^/]+/(control|present)/?$");
+    private static final String PREFS = "shell";
+    private static final String LAST_URL = "lastUrl";
 
     private WebView web;
     private FrameLayout root;
@@ -70,8 +72,11 @@ public final class MainActivity extends Activity {
             @Override
             public void doUpdateVisitedHistory(WebView view, String url, boolean isReload) {
                 Uri uri = Uri.parse(url);
+                if (!HOST.equals(uri.getHost())) return;
+                // saveState only survives a process kill, not a swipe-away or back-out, so keep the page here.
+                getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(LAST_URL, url).apply();
                 String path = uri.getPath();
-                boolean night = HOST.equals(uri.getHost()) && path != null && NIGHT_PAGE.matcher(path).matches();
+                boolean night = path != null && NIGHT_PAGE.matcher(path).matches();
                 if (night == nightPage) return;
                 nightPage = night;
                 applyBars();
@@ -103,7 +108,12 @@ public final class MainActivity extends Activity {
         }
 
         if (state != null) web.restoreState(state);
-        else web.loadUrl(HOME);
+        else web.loadUrl(startUrl());
+    }
+
+    private String startUrl() {
+        String last = getSharedPreferences(PREFS, MODE_PRIVATE).getString(LAST_URL, null);
+        return last != null && HOST.equals(Uri.parse(last).getHost()) ? last : HOME;
     }
 
     @SuppressWarnings("deprecation") // the getSystemWindowInset* calls are the only API before 30
