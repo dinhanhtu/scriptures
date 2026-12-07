@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Pause, Play, Square } from "lucide-react";
 import { OUTLINE_BUTTON, PRIMARY_BUTTON } from "../lib/button-styles";
+import { useNativeSpeech } from "../hooks/useNativeSpeech";
 import { useVietnameseSpeech } from "../hooks/useVietnameseSpeech";
 
 interface ListeningControlsProps {
@@ -14,7 +15,10 @@ const STATUS_LABEL = {
 } as const;
 
 export default function ListeningControls({ text }: ListeningControlsProps) {
-  const { supported, status, error, speak, pause, resume, stop } = useVietnameseSpeech();
+  // Android WebView has no speechSynthesis; the app injects the device voice instead.
+  const device = useNativeSpeech();
+  const browser = useVietnameseSpeech();
+  const { supported, status, error, speak, pause, resume, stop } = device.supported ? device : browser;
   const prevTextRef = useRef(text);
 
   // Stop reading only when the reader navigates to a different prayer.
@@ -40,7 +44,7 @@ export default function ListeningControls({ text }: ListeningControlsProps) {
           <p className="rubric-kicker" aria-live="polite">
             {STATUS_LABEL[status]}
           </p>
-          <p className="text-xs leading-[1.45] text-muted">Giọng đọc trình duyệt</p>
+          <p className="text-xs leading-[1.45] text-muted">{device.supported ? "Giọng đọc thiết bị" : "Giọng đọc trình duyệt"}</p>
         </div>
         <div className="flex gap-2 md:gap-3">
           <button

@@ -35,3 +35,19 @@ yarn-error.log*
 .em-sdd
 .env*
 .serena
+
+# android app
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/local.properties
+/android/.sdk
+/android/signing.env
+*.jks
+# written by the Java language server when an editor opens android/
+/android/.project
+/android/.settings/
+/android/.classpath
+/android/app/.project
+/android/app/.settings/
+/android/app/.classpath

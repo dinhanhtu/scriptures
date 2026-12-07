@@ -1,0 +1,22 @@
+<!-- The cross from public/logo.svg at 0.8 scale, centred in the 108dp adaptive canvas
+     (66dp safe zone); the logo's inner frame is dropped because masks would clip it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.8"
+        android:scaleY="0.8"
+        android:translateX="14"
+        android:translateY="14">
+        <path
+            android:pathData="M50,22V78M31,39H69"
+            android:strokeColor="@color/paper"
+            android:strokeWidth="6.5"
+            android:strokeLineCap="round" />
+        <path
+            android:fillColor="@color/rubric"
+            android:pathData="M46,39a4,4 0,1 0,8 0a4,4 0,1 0,-8 0Z" />
+    </group>
+</vector>

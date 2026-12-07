@@ -1,0 +1,7 @@
+<!-- Keep in sync with the tokens in styles/globals.css. -->
+<resources>
+    <color name="paper">#FAF6EE</color>
+    <color name="night">#0B1220</color>
+    <color name="marian">#19345E</color>
+    <color name="rubric">#8F2429</color>
+</resources>
