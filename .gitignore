@@ -44,6 +44,7 @@ yarn-error.log*
 /android/.sdk
 /android/signing.env
 *.jks
+*.apk
 # written by the Java language server when an editor opens android/
 /android/.project
 /android/.settings/
